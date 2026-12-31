@@ -134,34 +134,36 @@ const Towns=(()=>{
  function sky(g,id,level,w,top,bottom,cam,t){
   const a=cities[id],{rect,oval,path,line,gradient,star}=tools(g),rnd=Rooftops.random(41+id)
   rect(-2,top-2,w+4,445-top,gradient(top,a[1]==='Cairo'?380:342,a[2],a[3]))
-  const sun=w*.79-cam*.011,sy=top+(366-top)*.37
+  const sun=w*.79-cam*.006,sy=top+(366-top)*.37
   oval(sun,sy,82,82,'#fff6c53b');oval(sun,sy,62,62,'#fffecf')
   if([4,9].includes(id)){oval(sun-20,sy-17,58,55,a[2]);for(let j=0;j<60;j++)star(rnd()*w,top+rnd()*(340-top),rnd()*3+1,'#fff5df',null)}
-  for(let j=0;j<8;j++){const x=((rnd()*(w+480)-cam*.09+t*4+2*(w+480))%(w+480))-230;cloud(g,x,top+(345-top)*(.12+rnd()*.72),.34+rnd()*.84)}
+  for(let j=0;j<8;j++){const x=((rnd()*(w+480)-cam*.09+t*4+100*(w+480))%(w+480))-230;cloud(g,x,top+(345-top)*(.12+rnd()*.72),.34+rnd()*.84)}
   // Distant buildings form the first parallax layer.
-  for(let i=-1;i<Math.ceil(w/39)+12;i++){
-   const ht=56+rnd()*128
+  const far=Math.floor(cam*.071/39),near=Math.floor(cam*.16/46)
+  for(let i=far-1;i<far+Math.ceil(w/39)+2;i++){
+   const ht=56+Rooftops.random(Math.imul(903479,i)+id)()*128
    rect(i*39-cam*.071,401-ht,42,ht,a[4],null,0,4)
   }
-  for(let k=-1;k<3;k++){
+  const center=Math.floor(cam*.115/Math.max(900,w*1.1))
+  for(let k=center-1;k<center+3;k++){
    let x=w*(w<700?.58:.59)+Math.max(900,w*1.1)*k-cam*.115
    if(x<-230||x>w+250)continue
    landmark(g,id,x,370,Math.min(1.16,(355-top)*.00255))
   }
-  for(let j=0;j<4;j++){const bx=(w*.21+j*21+t*7-cam*.14+w*3)%w,by=top+(360-top)*.38+Math.sin(j)*12;line('M'+bx+' '+by+'q6 -4 10 3q5 -7 11 -3',a[6],2)}
-  for(let j=0;j<w/44+15;j++){
-   let x=j*46-cam*.16,h=24+rnd()*64
+  for(let j=0;j<4;j++){const bx=(w*.21+j*21+t*7-cam*.14+w*100)%w,by=top+(360-top)*.38+Math.sin(j)*12;line('M'+bx+' '+by+'q6 -4 10 3q5 -7 11 -3',a[6],2)}
+  for(let j=near;j<near+w/46+2;j++){
+   let x=j*46-cam*.16,h=24+Rooftops.random(Math.imul(j+9,314159)+id)()*64
    rect(x,387-h,47,h,a[5],null,0,3)
    if(j%3===0)rect(x+11,375-h,21,17,a[5])
    for(let m=0;m<3;m++)for(let l=0;l<h/16-1;l++)rect(x+6+m*14,394-h+l*16,6,8,(m+l+j)%4?'#ffffff44':'#fff0b0')
   }
   rect(-1,380,w+2,bottom-375,gradient(380,Math.max(bottom,605),id===5?'#ffe199':a[4],a[6]))
   for(let i=0;i<65;i++){
-   const y=384+rnd()*(bottom-373);rect(((w+rnd()*w-cam*.29+Math.sin(t*1.6+i)*7)%w),y,12+rnd()*70,2+rnd()*4,'#ffffff63',null,0,2)
+   const y=384+rnd()*(bottom-373);rect(((100*w+rnd()*w-cam*.29+Math.sin(t*1.6+i)*7)%w),y,12+rnd()*70,2+rnd()*4,'#ffffff63',null,0,2)
   }
   if(id!==5){
    for(let i=0;i<3;i++){
-    const x=((i*426+262-cam*.23+2200+t*8)%1320)-80,y=400+26*i+Math.sin(t+i)*2
+    const x=((i*426+262-cam*.23+2200+13200+t*8)%1320)-80,y=400+26*i+Math.sin(t+i)*2
     g.save();g.translate(x,y);path('M-34 0H34L25 12H-23Z',a[6],null);path('M-18 -2L0 -37V-2Z',creamColor(),null);path('M4 -29L22 -3H4Z','#fff3cd',null);g.restore()
    }
   }

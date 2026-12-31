@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Halfies · 猫咪环游记</title>
-<meta name="description" content="两只猫，十座城，100 关。飞越屋顶，空中换猫，挑战每日竞速榜。">
+<meta name="description" content="一封没有地址的信，两只猫和十座城。在天亮前飞越 100 关，找回失散的信纸。">
 <meta property="og:title" content="Halfies · Rooftop Cats">
-<meta property="og:description" content="Jump twice to swap cats. Run the rooftops of 10 cities in 100 stages.">
+<meta property="og:description" content="Two cats and a letter with no address. Cross ten cities and 100 rooftops to deliver it by dawn.">
 <meta property="og:image" content="https://kungleet.github.io/halfies/rooftops.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#62ccfa">
@@ -18,11 +18,11 @@ if(['draw','rush','classic','orders','survival','spin','bombs'].includes(entryPa
  location.replace('arcade.html'+location.search+location.hash)
 }
 </script>
-<link rel="stylesheet" href="world.css?v=5">
-<script defer src="run.js?v=5"></script>
-<script defer src="towns.js?v=5"></script>
-<script defer src="sprites.js?v=5"></script>
-<script defer src="world.js?v=6"></script>
+<link rel="stylesheet" href="world.css?v=7">
+<script defer src="run.js?v=7"></script>
+<script defer src="towns.js?v=7"></script>
+<script defer src="sprites.js?v=7"></script>
+<script defer src="world.js?v=7"></script>
 </head>
 <body>
 <canvas tabindex="0" id="world" role="application" aria-label="猫咪横版闯关"></canvas>
@@ -37,18 +37,20 @@ if(['draw','rush','classic','orders','survival','spin','bombs'].includes(entryPa
   <button id="pause" class="pill"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="5"/></svg></button>
  </div>
 </header>
-<div id="route"><b></b><div><i></i><em></em></div><span id="clock"></span></div>
+<div id="route"><b></b><div><i></i><span id="marks"></span><em></em></div><span id="clock"></span></div>
 <div id="intro">
  <div class="mark"><img src="icon.svg" alt="">Halfies</div>
  <h1></h1>
+ <div id="opening"><strong id="chapter"></strong><span id="line"></span></div>
  <div id="guide"></div>
 </div>
 <div id="status" role="status" hidden></div>
+<aside id="found" role="status" hidden></aside>
 <div id="footer">
  <div id="direction"><button id="left" data-bit="1"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8" stroke-width="5"/></svg></button><button id="right" data-bit="2"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8" stroke-width="5"/></svg></button></div>
  <button id="jump" data-bit="4"><svg viewBox="0 0 24 24"><path d="M4 16l8-9 8 9" stroke-width="4"/></svg><span></span></button>
 </div>
-<div id="startTools"><button id="dress"></button><a href="arcade.html?mode=draw" id="arcade"></a></div>
+<div id="startTools"><button id="book"></button><button id="dress"></button><a href="arcade.html?mode=draw" id="arcade"></a></div>
 <dialog id="modal" aria-labelledby="title">
  <div class="hd"><h2 id="title"></h2><button id="close" class="pill">×</button></div>
  <div id="panel"></div>

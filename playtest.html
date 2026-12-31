@@ -6,9 +6,9 @@
 <title>Rooftop Cats · 猫咪环游记</title>
 <meta name="robots" content="noindex">
 <meta property="og:title" content="猫咪环游记 · Rooftop Cats">
-<meta property="og:description" content="10 座城，100 关。踩怪跳屋顶，空中换猫。玩到最后看看你收集了多少星星。">
+<meta property="og:description" content="两只猫，一封没有地址的信。跑过 10 座城，在天亮前找到收信人。">
 <meta property="og:image" content="https://kungleet.github.io/halfies/rooftops.png">
-<meta name="description" content="Leap across ten skylines, swap cats in midair and race your ghost through 100 rooftop stages.">
+<meta name="description" content="Deliver a lost letter across 100 stages in ten cities. Swap cats, ring bells and find its missing address before dawn.">
 <meta name="theme-color" content="#62ccfa">
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgODAgODAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGZpbGw9IiNmZmI1NDciIHN0cm9rZT0iIzQyMjczNCIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiPgo8cGF0aCBkPSJNOCAzMlEzIDEgMTIgNkwzMCAxN1E0MiAxMyA1MiAxN0w2OSA3UTc2IDggNzIgMzNDOTQgODggLTEyIDg4IDggMzJaIi8+CjxwYXRoIGQ9Ik0yMSAzOXY0bTM4LTR2NG0tMjcgNnE0IDYgOCAwIDQgNiA4IDBNNDAgMTd2OCIgZmlsbD0ibm9uZSIvPgo8cGF0aCBkPSJNMjIgNTJoLTVtNDYgMGgtNSIgc3Ryb2tlPSIjZmY3ZjdhIi8+PC9nPjwvc3ZnPgo=">
 
@@ -194,6 +194,74 @@ body.night #route,body.night .vitals{color:white;text-shadow:0 1px 3px #332540;f
  #route{width:auto}
  #guide{font-size:12px}
 }
+/* Air mail is laid over the sky, away from the first landing. */
+#marks u{position:absolute;top:50%;width:10px;height:14px;border:2px solid var(--ink);border-radius:5px;transform:translate(-50%,-50%)}
+#opening{display:grid;gap:5px;max-width:min(88vw,510px);padding:11px 19px 12px 23px;margin-top:12px;line-height:1.35;background:linear-gradient(var(--paper),var(--paper)) padding-box,repeating-linear-gradient(130deg,#e7697d 0 10px,#ffeac3 10px 20px,#5e92c0 20px 30px,#ffeac3 30px 40px) border-box;border-left:8px solid transparent;outline:2.5px solid var(--ink);border-radius:12px;box-shadow:0 5px var(--ink)}
+#chapter{font-size:15px;color:#97374d;letter-spacing:.035em}
+#chapter:before,#book:before{content:'✉';font-size:1.15em}
+#chapter:before{margin-right:7px}
+#line{font-size:clamp(16px,2vh,21px);font-weight:600}
+#book{background:#fffcdf}
+#status{max-width:min(91vw,650px);font-size:clamp(15px,2vh,21px);text-wrap:balance}
+.entries,.letter{display:grid;gap:12px;line-height:1.55}
+.entries p{display:grid;grid-template-columns:54px auto;align-items:start}
+.entries b{color:#934157;font-variant-numeric:tabular-nums}
+.entries .now,.entries strong{background:#ffe5ca;border-radius:10px;padding:9px 10px}
+.letter{padding:14px;border:2px dashed #bf664e;border-radius:14px;background:#fffdf3;line-height:1.5}
+.letter canvas{display:block;width:100%;border-radius:10px}
+.letter strong,.entries strong{font-size:16px;color:#8c2941}
+.mailstrip{position:relative}
+.mailstrip canvas{display:block;width:100%;border:2px solid var(--ink);border-radius:15px}
+.mailstrip strong,.mailstrip span{position:absolute;left:10px;border-radius:13px;background:var(--paper);padding:4px 10px;border:2px solid var(--ink);box-shadow:0 2px var(--ink);font-size:17px}
+.mailstrip strong{bottom:13px}
+.mailstrip span{top:10px;font-size:14px;background:var(--gold)}
+@media(orientation:portrait){
+ #opening{max-width:min(87vw,445px);padding:9px 13px 10px 15px;gap:3px;margin-top:11px}
+ #chapter{font-size:14px}
+ #line{font-size:clamp(14px,3.95vw,18px)}
+ #status{top:max(15%,calc(var(--top) + 80px))}
+ #guide{max-width:92vw;text-align:center}
+ #marks u{width:7px;height:12px;border-width:1.5px}
+}
+@media(max-height:700px) and (orientation:landscape){
+ #intro{gap:5px;top:max(18%,76px)}
+ #intro .mark{display:none}
+ #opening{margin-top:7px;padding:6px 11px;max-width:min(480px,65vw);gap:1px}
+ #chapter{font-size:13px}
+ #line{font-size:15px}
+ #status{top:12%;font-size:14px;padding:6px 15px}
+}
+@media(max-height:480px) and (orientation:landscape){
+ #intro{top:23%;left:9%;column-gap:18px;row-gap:3px;grid-template-columns:auto auto;align-items:center}
+ #opening{margin:0;grid-area:1/2/3/3;max-width:36vw}
+ #chapter{font-size:12px}
+ #line{font-size:13px}
+ #guide{font-size:12px;max-width:38vw}
+ #status{max-width:62vw;top:9%;margin-top:4px;font-size:13px}
+ #marks u{height:11px;width:6px;border-width:1px}
+}
+@media(max-height:660px) and (orientation:portrait){
+ #opening{margin-top:9px;padding:6px 10px;gap:0}
+ #chapter{font-size:12px}
+ #line{font-size:14px}
+ #guide{font-size:13px}
+}
+@media(max-height:520px) and (orientation:portrait){
+ #intro{top:24%}
+ #intro h1{display:none}
+}
+#found{position:fixed;top:45%;left:50%;width:min(90vw,442px,109vh);border-radius:19px;transform:translate(-50%,-50%);padding:14px 16px;display:grid;gap:9px;pointer-events:none;border:3px solid var(--ink);background:var(--paper);box-shadow:0 6px var(--ink);animation:unfold .45s ease-out}
+@keyframes unfold{from{opacity:.2;transform:translate(-50%,-34%) rotate(-8deg)}}
+#found p{margin:0;font-size:clamp(14px,2vh,18px);line-height:1.4;font-weight:600}
+#found strong{font-size:16px;color:#91384b}
+.postcard{display:block;width:100%;border-radius:12px;border:2px solid var(--ink)}
+.mailstrip:has(.postcard) span{top:auto;bottom:8px;left:8px;font-size:12px}
+header .pill{white-space:nowrap}
+@media(max-width:410px){#race span{display:none}}
+@media(max-height:410px) and (orientation:landscape){
+ #found{top:50%;gap:6px;padding:9px 12px;width:min(80vw,400px)}
+ #found .postcard{width:min(100%,80vh);justify-self:center}
+}
 </style>
 <!--
 ﻿Copyright 2019 The Baloo 2 Project Authors (https://github.com/EkType/Baloo2)
@@ -305,18 +373,20 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   <button id="pause" class="pill"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="5"/></svg></button>
  </div>
 </header>
-<div id="route"><b></b><div><i></i><em></em></div><span id="clock"></span></div>
+<div id="route"><b></b><div><i></i><span id="marks"></span><em></em></div><span id="clock"></span></div>
 <div id="intro">
  
  <h1></h1>
+ <div id="opening"><strong id="chapter"></strong><span id="line"></span></div>
  <div id="guide"></div>
 </div>
 <div id="status" role="status" hidden></div>
+<aside id="found" role="status" hidden></aside>
 <div id="footer">
  <div id="direction"><button id="left" data-bit="1"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8" stroke-width="5"/></svg></button><button id="right" data-bit="2"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8" stroke-width="5"/></svg></button></div>
  <button id="jump" data-bit="4"><svg viewBox="0 0 24 24"><path d="M4 16l8-9 8 9" stroke-width="4"/></svg><span></span></button>
 </div>
-<div id="startTools"><button id="dress"></button></div>
+<div id="startTools"><button id="book"></button><button id="dress"></button></div>
 <dialog id="modal" aria-labelledby="title">
  <div class="hd"><h2 id="title"></h2><button id="close" class="pill">×</button></div>
  <div id="panel"></div>
@@ -333,7 +403,148 @@ const Rooftops=(()=>{
  const day=()=>Math.floor(Date.now()/86400000)
  const dailyLevel=d=>1+10*((d*7+1)%10)+(d*5+2)%9
  const ticksText=t=>Math.floor(t/3600)+':'+(Math.floor(t/60)%60+'').padStart(2,'0')+'.'+String(Math.floor((t%60)*100/60)).padStart(2,'0')
+ // Each character describes one landing. A phrase is one district between two bells.
+ // Platforms are laid out by hand in groups, with seeded gaps and heights.
+ const phrases={
+  promenade:['rrrurrdr','rrduurr','rurrddur','rrurrdur'],
+  bridges:['rcrrcur','urrcddcr','ccurrcur','rccuudrr'],
+  springs:['rsurdssr','surssuur','ssursurd','usrussur'],
+  petals:['rbubdrbr','buruubdr','urbburb','rbuubbrd'],
+  lifts:['rluvlrur','urvlldvr','llurvlur','vlruldvl'],
+  crumble:['rfuffrdr','urfffdrf','ffrdfruf','furuffdr'],
+  masks:['rpdrprup','purqpdrp','rqpupqdr','rpupprqd'],
+  clocks:['rttrutdr','rturtrtt','urtdtrtu','ttrduurt'],
+  trains:['rxxdrxur','xurxxdru','rxdxxurx','rxxuxdxr'],
+  dunes:['rauraadr','arrfauda','audarafr','aafruuaa'],
+  surf:['rwwurwdw','urwwldwr','wdrwlwru','wwruwldw'],
+  kites:['rkdrukur','kdkurdkr','kurdrkdu','rkdkkudr'],
+  ferries:['rhyhrudh','hyruhhyd','urhyhdrh','rhdyuhhy'],
+  gauntlet:['ufrdpsur','pfrludvf','slrudpfr','furpvldr'],
+  neon:['pxulprtf','purbpkdu','ftuphqdr','krupdxtp'],
+  heights:['uucuuddd','duuuucdd','uudcruud','uucrdduf'],
+  sprint:['rdurdurd','rxdkrdxu','rxdsxufr','dfuxkdfr']
+ }
+ // A city's defining obstacle returns in different combinations, not in every jump.
+ const themes=['bridges','petals','lifts','clocks','trains','dunes','surf','kites','ferries','neon']
+ const routes=[
+  'ABCAE','BCADB','CBDAE','DBECA','EDABC','ADCBE','BEDCA','CEBAD','DAECB','ECDBA'
+ ]
+ function campaign(level){
+  const city=Math.floor((level-1)/10),round=(level-1)%10+1,boss=round===10
+  const seed=(Math.imul(level,890123)+511)>>>0,r=random(seed)
+  const hard=Math.min(1,city*.081+(round-1)*.027)
+  const plats=[],fish=[],stars=[],foes=[],gates=[],zones=[]
+  const sections=level===1?3:level<5?4:5+Math.floor(city/3)+(round===9?1:0)
+  const coin=(x,y)=>fish.push({x,y,got:false})
+  function add(x,y,w,type,extra={}){
+   const p={x,y,w,type,x0:x,y0:y,phase:r()*6.28,breakAt:-1,...extra}
+   plats.push(p);return p
+  }
+  let last=add(-200,443,602,'roof'),number=0
+  for(let j=0;j<3;j++)coin(231+j*44,399)
+  const lead=['promenade','springs','lifts','crumble','heights','masks','gauntlet','sprint','neon','gauntlet'][round-1]
+  const unlocked=['promenade','bridges','heights','springs','lifts','crumble','masks','gauntlet',...themes.slice(1,city+1)]
+  const sequence=[]
+  if(level===1)sequence.push('promenade','bridges','heights')
+  else if(level===2)sequence.push('springs','bridges','heights','springs')
+  else if(level===3)sequence.push('lifts','springs','bridges','lifts')
+  else{
+   const back=city?themes[city-1]:'springs'
+   const focus=city&&round===1?themes[city]:lead
+   const choices=[focus,themes[city],back,unlocked[(city+round*3)%unlocked.length],round>=7?'gauntlet':'heights']
+   for(let i=0;i<sections;i++){
+    let kind=i===0?focus:choices[routes[round-1].charCodeAt((i+city)%5)-65]
+    if(i===2||i===sections-2)kind=themes[city]
+    if(kind===sequence.at(-1)||i>=5&&i!==sections-2){
+     const options=unlocked.filter(k=>k!==sequence.at(-1)&&!sequence.slice(-3).includes(k))
+     kind=options[Math.floor(r()*options.length)]
+    }
+    sequence.push(kind)
+   }
+  }
+  const special={c:'cloud',s:'spring',l:'lift',v:'lift',f:'fade',p:'phase',q:'phase',b:'petal',t:'clock',x:'belt',a:'sand',w:'tide',k:'kite',h:'boat',y:'boat'}
+  const starZones=[0,Math.floor(sections/2),sections-1]
+  let lastColor=1
+  for(let z=0;z<sections;z++){
+   const kind=sequence[z]
+   const phrase=level===1&&z===0?'rrurdr':phrases[kind][(city+round+z+Math.floor(r()*3))%4]
+   const zone={kind,from:z===0?0:last.x+last.w*.6,order:z+1}
+   zones.push(zone)
+   const starIndex=starZones.includes(z)?(z===0?1:4+Math.floor(r()*2)):-1
+   const fork=(level>1||z>0)&&(starIndex>=0||z%2===1)
+   let upper=0
+   for(let j=0;j<phrase.length;j++){
+    const c=phrase[j],type=special[c]||'roof'
+    number++
+    const first=level===1&&z===0
+    const up=c==='u',down=c==='d',moving='lvwyh'.includes(c),boost=['spring','kite','petal'].includes(last.type)
+    let gap=first?74+j*5:Math.round(86+hard*61+r()*44)
+    if(boost)gap+=last.type==='spring'?49:86
+    if(type==='phase'||type==='clock')gap+=9
+    if(moving)gap-=14
+    if(kind==='sprint')gap+=28
+    let y=clamp(last.y+Math.round(up?-81:down?90:(r()-.49)*(first?105:146)),278,474)
+    if(boost)y=clamp(y-66,244,414)
+    if(y<290&&up)y=413
+    if(moving)y=clamp(y,320,425)
+    if(first)y=[403,433,380,414,455,410][j]
+    let width=first?244:Math.floor((type==='roof'?224:194)-hard*57+r()*42)
+    if(kind==='sprint')width-=19
+    if(type==='phase')width+=12
+    if(type==='belt')width+=65
+    if(type==='kite')width=148
+    const x=last.x+last.w+gap,mid=x+width*.5
+    const color=c==='p'?1-lastColor:lastColor
+    if(type==='phase')lastColor=color
+    const p=add(x,y,width,type,{color,axis:c==='l'||c==='h'?1:0,amp:26+hard*20,dir:(j+round)%3?1:-1,period:170-city*5,zone:z})
+    if(type==='fade')p.delay=Math.round(54-hard*19)
+    // The high lane has its own gaps, color changes, rewards and re-entry point.
+    if(fork&&j>=2&&j<=5){
+     upper=clamp(j===2?y-147:upper+Math.round((r()-.55)*89),125,Math.min(295,y-110))
+     const highType=city>=2&&j===3&&round%2===0?'phase':j===4&&city>4?'fade':'cloud'
+     add(mid-98,upper,180,highType,{color:(z+city)%2,delay:44,high:true})
+     for(let k=-1;k<=1;k++)coin(mid+k*44,upper-39)
+    }
+    if(j===starIndex){
+     const high=fork&&j>=2
+     stars.push({x:mid,y:high?upper-56:y-(first?77:98),got:false})
+    }
+    if(type==='roof'&&number>1&&((number+level)%4===0||first&&j===1||r()<.16+hard*.15)){
+     foes.push({x:mid,y,home:mid,span:width*.30,phase:r()*6,speed:.023+r()*.01+hard*.016,
+      wing:city>=1&&number%3===0,base:y,hp:1,touch:0})
+    }else if(type==='roof'&&level>=5&&j>0&&r()<.14+hard*.24){
+     p.spike=Math.round(width*(.37+r()*.26))
+    }
+    for(let k=1;k<=3;k++){
+     const u=k/4
+     coin(x-gap*(1-u),last.y*(1-u)+y*u-40-(boost?142:86)*Math.sin(u*Math.PI))
+    }
+    last=p
+   }
+   if(z<sections-1||boss){
+    const isBoss=boss&&z===sections-1
+    const lock=!isBoss&&(level>3?(z+level)%3!==0||city>=6:z===sections-2)
+    const target=lock?(gates.filter(p=>p.target!=null).length+(level%2))%2:null
+    const p=add(last.x+last.w+104,clamp(last.y+18,355,442),420,'roof',
+      {cp:true,serial:gates.length+1,target,zone:z})
+    p.gate=p.x+169;p.index=plats.length-1;p.next=isBoss?'boss':sequence[z+1]
+    gates.push(p);last=p
+   }
+  }
+  const arena=add(last.x+last.w+81,415,boss?990:440,'goal'),exit=arena.x+arena.w-113
+  if(boss){
+   const hp=3+Math.floor(city/3)
+   foes.push({x:arena.x+465,y:415,home:arena.x+465,span:178+city*6,phase:0,speed:.014+city*.0011,
+    boss:true,hp,max:hp,touch:0,style:city%4})
+  }
+  return {level,city,round,seed,daily:0,boss,plats,arena,exit,fish,stars,foes,gates,zones,waves:[],battle:0,
+   checkpoint:gates[0].index,check:0,passed:0,sign:0,blocked:false,
+   x:127,y:443,prev:443,vx:0,vy:0,ground:0,face:1,air:true,shadow:false,hp:3,inv:0,grace:6,buffer:0,held:0,
+   steps:0,started:false,done:false,failed:false,events:[],fishes:0,got:0,stomps:0}
+ }
+ // The timed course keeps the original generator and input physics for score replay.
  function create(level,daily=0){
+  if(!daily)return campaign(level)
   const city=Math.floor((level-1)/10),round=(level-1)%10+1,boss=round===10
   const seed=(Math.imul(level,890123)+daily*17077+511)>>>0,r=random(seed)
   const plats=[],fish=[],stars=[],foes=[]
@@ -400,11 +611,27 @@ const Rooftops=(()=>{
    x:127,y:443,prev:443,vx:0,vy:0,ground:0,face:1,air:true,shadow:false,hp:3,inv:0,grace:6,buffer:0,held:0,
    steps:0,started:false,done:false,failed:false,events:[],fishes:0,got:0,stomps:0}
  }
+ function clockLeft(p,t){
+  return Math.floor(p.period*.72)-(t+Math.floor(p.phase*27))%p.period
+ }
  function surface(p,shadow,t){
+  if(p.type==='clock')return clockLeft(p,t)>0
   if(p.type==='phase')return p.color===Number(shadow)
   return p.type!=='fade'||p.breakAt<0||t<p.breakAt
  }
  function movePlatform(p,t){
+  if(p.type==='tide')p.y=p.y0+Math.sin(p.phase+t*.033)*63
+  if(p.type==='boat'){
+   p.x=p.x0+Math.sin(p.phase+t*.022)*(p.axis?66:38)
+   p.y=p.y0+Math.sin(p.phase+t*.038)*20
+  }
+  if(p.type==='sand'){
+   if(p.sunkAt!=null){
+    const age=t-p.sunkAt
+    p.y=p.y0+Math.min(143,age*1.8,Math.max(0,(215-age)*3))
+    if(age>=215)p.sunkAt=null
+   }
+  }
   if(p.type==='lift'){
     const delta=p.amp*Math.sin(p.phase+t*.028)
     if(p.axis)p.x=p.x0+delta
@@ -420,6 +647,7 @@ const Rooftops=(()=>{
   const t=++s.steps,dir=Number(!!(bits&2))-Number(!!(bits&1))
   const jump=bits&4,emit=(type,x=s.x,y=s.y-30)=>s.events.push({type,x,y})
   if(s.inv>0)s.inv--
+  if(!s.daily&&s.sign>0)s.sign--
   if(jump&&!s.held)s.buffer=7
   if(!jump&&s.held&&s.vy<-6)s.vy=-6
   s.held=jump
@@ -428,6 +656,7 @@ const Rooftops=(()=>{
    movePlatform(p,t)
    if(i===s.ground){
     s.x+=p.x-xx;s.y+=p.y-yy
+    if(p.type==='belt')s.x+=p.dir*1.85
     if(!surface(p,s.shadow,t))s.ground=-1
    }
   }
@@ -445,6 +674,13 @@ const Rooftops=(()=>{
   }
   s.grace=Math.max(0,s.grace-1)
   s.x=clamp(s.x+s.vx,17,bossAlive(s)?s.exit-64:s.exit+24)
+  // Color locks cannot be skipped by jumping over the post. Air swaps work at the gate.
+  const gate=s.gates?.[s.passed]
+  if(gate&&s.x>=gate.gate-36&&gate.target!=null&&gate.target!==Number(s.shadow)){
+   s.x=gate.gate-36;s.vx=Math.min(0,s.vx)
+   if(!s.sign){emit('lock',gate.gate,gate.y-85);s.sign=124}
+   s.blocked=true
+  }else if(gate)s.blocked=false
   s.vy=Math.min(15.4,s.vy+.54)
   s.prev=s.y;s.y+=s.vy;s.ground=-1
   for(let i=0;i<s.plats.length;i++){
@@ -454,8 +690,18 @@ const Rooftops=(()=>{
    if(p.type==='spring'&&Math.abs(s.x-p.x-p.w*.5)<36){
     s.vy=-17.5;s.ground=-1;s.grace=0;emit('spring',s.x,s.y)
    }
-   if(p.type==='fade'&&p.breakAt<0)p.breakAt=t+49
-   if(p.cp&&s.x>p.x+3&&!s.check){s.check=i;emit('save',p.x+48,p.y-44)}
+   if(p.type==='fade'&&p.breakAt<0)p.breakAt=t+(p.delay||49)
+   if(p.type==='sand'&&p.sunkAt==null)p.sunkAt=t
+   if(p.type==='kite'||p.type==='petal'){
+    s.vy=p.type==='kite'?-18.3:-16.9;s.ground=-1;s.grace=0
+    if(p.type==='kite')s.vx=Math.max(s.vx,4.9)
+    emit(p.type,s.x,s.y)
+   }
+   if(s.daily&&p.cp&&s.x>p.x+3&&!s.check){s.check=i;emit('save',p.x+48,p.y-44)}
+  }
+  if(gate&&s.x>=gate.gate&&s.y<=gate.y+1&&(gate.target==null||gate.target===Number(s.shadow))){
+   s.check=gate.index;s.passed++;s.hp=Math.min(3,s.hp+1);s.sign=0
+   emit('save',gate.gate,gate.y-85)
   }
   function hurt(fall){
    if(s.inv>0&&!fall)return
@@ -463,23 +709,43 @@ const Rooftops=(()=>{
    if(s.hp<=0){s.failed=true;return}
    s.inv=92;s.air=true;s.grace=0
    if(fall){
-    const p=s.plats[s.check];s.x=s.check?p.x+55:127;s.y=p.y;s.ground=s.check;s.vx=0;s.vy=0
+    const p=s.plats[s.check];s.x=s.check?(p.gate||p.x+55):127;s.y=p.y;s.ground=s.check;s.vx=0;s.vy=0
    }else{s.vy=-9;s.vx=-s.face*3;s.ground=-1}
   }
   if(s.y>592){hurt(true);return}
+  if(s.waves&&bossAlive(s)&&s.x>s.arena.x-46){
+   s.battle++
+   const period=188-8*s.city
+   if(s.city>=1&&s.battle%period===period-34)emit('warn',s.arena.x+475,350)
+   if(s.city>=1&&s.battle%period===0){
+    const f=s.foes[s.foes.length-1]
+    for(const d of [-1,1])s.waves.push({x:f.x,v:d*(3.1+s.city*.24),age:0})
+   }
+   for(const a of s.waves){
+    a.x+=a.v;a.age++
+    if(a.age>9&&s.y>389&&s.y<=417&&Math.abs(s.x-a.x)<23)hurt(false)
+   }
+   s.waves=s.waves.filter(a=>a.x>s.arena.x&&a.x<s.exit&&a.age<260)
+   if(s.failed)return
+  }
   const floor=s.plats[s.ground]
   if(floor?.spike&&Math.abs(s.x-floor.x-floor.spike)<26)hurt(false)
   for(const f of s.foes){
    if(f.hp<=0)continue
    const time=t*f.speed+f.phase
    f.x=f.home+f.span*Math.sin(time)
-   if(f.boss)f.y=415-36*Math.max(0,Math.sin(time*2.75))
-   else if(f.wing)f.y=365-50*Math.sin(time*.83)
+   if(f.boss){
+    const phase=time*(f.style===1?3.6:f.style===3?1.9:2.75)
+    const height=f.style===1?71:f.style===2?14:f.style===3?94:36
+    f.y=415-height*Math.max(0,Math.sin(phase))
+    if(f.style===2)f.x=f.home+f.span*Math.tanh(1.7*Math.sin(time))
+    if(f.style===3)f.x+=41*Math.sin(time*3)
+   }else if(f.wing)f.y=(f.base?f.base-78:365)-50*Math.sin(time*.83)
    const h=f.boss?66:33
    if(s.failed||f.touch>t||Math.abs(f.x-s.x)>(f.boss?50:31)||s.y<f.y-h||s.y>f.y+41)continue
    if(s.vy>0&&s.prev<=f.y-h+15){
     s.vy=-12.5;s.y=f.y-h;s.ground=-1;s.air=true;s.grace=0
-    f.hp--;f.touch=t+36;s.stomps++;emit('stomp',f.x,f.y-h)
+    f.hp--;if(f.boss&&!f.hp&&s.waves)s.waves=[];f.touch=t+36;s.stomps++;emit('stomp',f.x,f.y-h)
    }else hurt(false)
   }
   if(s.failed)return
@@ -489,7 +755,7 @@ const Rooftops=(()=>{
   for(const o of s.stars){
    if(!o.got&&Math.abs(o.x-s.x)<31&&Math.abs(o.y-s.y+26)<47){s.got++;o.got=true;emit('star',o.x,o.y)}
   }
-  if(s.x>=s.exit-16&&!bossAlive(s)&&s.y<=s.arena.y+2){
+  if((s.daily||s.passed===s.gates.length)&&s.x>=s.exit-16&&!bossAlive(s)&&s.y<=s.arena.y+2){
    s.done=true;emit('win',s.exit,s.arena.y-70)
   }
  }
@@ -509,7 +775,7 @@ const Rooftops=(()=>{
   }
   return null
  }
- return {create,step,replay,day,dailyLevel,ticksText,bossAlive,surface,clamp,random}
+ return {create,step,replay,day,dailyLevel,ticksText,bossAlive,surface,clockLeft,clamp,random}
 })()
 if(typeof module!=='undefined')module.exports=Rooftops
 
@@ -650,34 +916,36 @@ const Towns=(()=>{
  function sky(g,id,level,w,top,bottom,cam,t){
   const a=cities[id],{rect,oval,path,line,gradient,star}=tools(g),rnd=Rooftops.random(41+id)
   rect(-2,top-2,w+4,445-top,gradient(top,a[1]==='Cairo'?380:342,a[2],a[3]))
-  const sun=w*.79-cam*.011,sy=top+(366-top)*.37
+  const sun=w*.79-cam*.006,sy=top+(366-top)*.37
   oval(sun,sy,82,82,'#fff6c53b');oval(sun,sy,62,62,'#fffecf')
   if([4,9].includes(id)){oval(sun-20,sy-17,58,55,a[2]);for(let j=0;j<60;j++)star(rnd()*w,top+rnd()*(340-top),rnd()*3+1,'#fff5df',null)}
-  for(let j=0;j<8;j++){const x=((rnd()*(w+480)-cam*.09+t*4+2*(w+480))%(w+480))-230;cloud(g,x,top+(345-top)*(.12+rnd()*.72),.34+rnd()*.84)}
+  for(let j=0;j<8;j++){const x=((rnd()*(w+480)-cam*.09+t*4+100*(w+480))%(w+480))-230;cloud(g,x,top+(345-top)*(.12+rnd()*.72),.34+rnd()*.84)}
   // Distant buildings form the first parallax layer.
-  for(let i=-1;i<Math.ceil(w/39)+12;i++){
-   const ht=56+rnd()*128
+  const far=Math.floor(cam*.071/39),near=Math.floor(cam*.16/46)
+  for(let i=far-1;i<far+Math.ceil(w/39)+2;i++){
+   const ht=56+Rooftops.random(Math.imul(903479,i)+id)()*128
    rect(i*39-cam*.071,401-ht,42,ht,a[4],null,0,4)
   }
-  for(let k=-1;k<3;k++){
+  const center=Math.floor(cam*.115/Math.max(900,w*1.1))
+  for(let k=center-1;k<center+3;k++){
    let x=w*(w<700?.58:.59)+Math.max(900,w*1.1)*k-cam*.115
    if(x<-230||x>w+250)continue
    landmark(g,id,x,370,Math.min(1.16,(355-top)*.00255))
   }
-  for(let j=0;j<4;j++){const bx=(w*.21+j*21+t*7-cam*.14+w*3)%w,by=top+(360-top)*.38+Math.sin(j)*12;line('M'+bx+' '+by+'q6 -4 10 3q5 -7 11 -3',a[6],2)}
-  for(let j=0;j<w/44+15;j++){
-   let x=j*46-cam*.16,h=24+rnd()*64
+  for(let j=0;j<4;j++){const bx=(w*.21+j*21+t*7-cam*.14+w*100)%w,by=top+(360-top)*.38+Math.sin(j)*12;line('M'+bx+' '+by+'q6 -4 10 3q5 -7 11 -3',a[6],2)}
+  for(let j=near;j<near+w/46+2;j++){
+   let x=j*46-cam*.16,h=24+Rooftops.random(Math.imul(j+9,314159)+id)()*64
    rect(x,387-h,47,h,a[5],null,0,3)
    if(j%3===0)rect(x+11,375-h,21,17,a[5])
    for(let m=0;m<3;m++)for(let l=0;l<h/16-1;l++)rect(x+6+m*14,394-h+l*16,6,8,(m+l+j)%4?'#ffffff44':'#fff0b0')
   }
   rect(-1,380,w+2,bottom-375,gradient(380,Math.max(bottom,605),id===5?'#ffe199':a[4],a[6]))
   for(let i=0;i<65;i++){
-   const y=384+rnd()*(bottom-373);rect(((w+rnd()*w-cam*.29+Math.sin(t*1.6+i)*7)%w),y,12+rnd()*70,2+rnd()*4,'#ffffff63',null,0,2)
+   const y=384+rnd()*(bottom-373);rect(((100*w+rnd()*w-cam*.29+Math.sin(t*1.6+i)*7)%w),y,12+rnd()*70,2+rnd()*4,'#ffffff63',null,0,2)
   }
   if(id!==5){
    for(let i=0;i<3;i++){
-    const x=((i*426+262-cam*.23+2200+t*8)%1320)-80,y=400+26*i+Math.sin(t+i)*2
+    const x=((i*426+262-cam*.23+2200+13200+t*8)%1320)-80,y=400+26*i+Math.sin(t+i)*2
     g.save();g.translate(x,y);path('M-34 0H34L25 12H-23Z',a[6],null);path('M-18 -2L0 -37V-2Z',creamColor(),null);path('M4 -29L22 -3H4Z','#fff3cd',null);g.restore()
    }
   }
@@ -772,12 +1040,116 @@ const KittyArt=(()=>{
   rect(-12,-8,24,8,'#995953',ink,2,2)
   g.restore()
  }
+ function mail(g,x,y,t,scale=1,wing=true){
+  const {rect,line,path,oval}=tools(g)
+  g.save();g.translate(x,y);g.rotate(.12*Math.sin(t*5));g.scale(scale,scale)
+  if(wing)for(let d of [-1,1]){
+   g.save();g.scale(d,1);g.translate(15,0);g.rotate(.46*Math.sin(t*13))
+   path('M0 5Q18 5 19 -11Q18 -14 14 -11L0 -6Z',cream,ink,2)
+   line('M4 0l8 -3','#ceb4bd',2);g.restore()
+  }
+  rect(-18,-12,36,25,cream,ink,2.5,4)
+  line('M-16 10L-3 -1M16 10L3 -1','#d4a473',1.8)
+  path('M-17 -10L0 3L17 -10Z','#ffdfab',ink,2)
+  oval(0,2,5,5,scarlet,ink,1.4);oval(-1,1,1.5,1.5,cream)
+  g.restore()
+ }
+ function bell(g,p,s,t){
+  const {rect,oval,path,line,star}=tools(g),done=s.passed>=p.serial
+  const locked=!done&&p.target!=null&&p.target!==Number(s.shadow)
+  const color=done?'#56e0ac':p.target==null?'#ffdc63':p.target?'#b693ff':'#ff9c3b'
+  const x=p.gate-p.x
+  g.save();g.translate(x,0)
+  if(locked){
+   rect(-6,-250,12,250,color+'70',null,0,6)
+   for(let j=0;j<5;j++)star(0,-((j*50+t*54)%250),6,color,cream)
+  }
+  rect(-7,-108,14,108,'#be7351',ink,3,5)
+  for(let j=0;j<5;j++)rect(-6,-12-j*17,12,7,cream)
+  rect(-22,-11,44,11,color,ink,3,4)
+  g.translate(0,-115+Math.sin(t*4)*3)
+  oval(0,0,47,47,'#fffbea55');oval(0,19,9,12,'#ffd655',ink,3)
+  path('M-23 -8L-26 -32Q-26 -36 -10 -24Q0 -28 10 -24Q26 -36 26 -32L23 -8L26 10Q40 20 24 22H-24Q-40 20 -26 10Z',color,ink,3.5)
+  line('M-26 12H26',ink,3)
+  if(done)line('M-11 -7L-3 2L12 -14',ink,5)
+  else{
+   for(let d of [-1,1])oval(d*10,-8,2.8,4,ink)
+   line('M-6 -2q3 6 6 1q3 5 6 -1',ink,2)
+   if(locked){rect(-9,-60,18,24,cream,ink,2,8);rect(-14,-49,28,19,color,ink,3,4);oval(0,-40,3,4,ink)}
+  }
+  g.restore()
+ }
+ function mailbox(g,s,t){
+  const {rect,oval,path,line,star}=tools(g),closed=Rooftops.bossAlive(s)
+  g.save();g.translate(s.exit,s.arena.y)
+  if(s.level===100){
+   rect(-44,-193,116,193,'#fff3ca',ink,4,[55,55,0,0])
+   rect(-34,-182,96,180,closed?'#685073':'#ffca70',ink,3,[48,48,0,0])
+   line('M14 -181V-5M-33 -138H62',cream,6)
+  }
+  rect(-11,-82,22,82,'#bf4d57',ink,3,4);rect(-32,-10,64,10,scarlet,ink,3,4)
+  rect(-42,-105,84,71,closed?'#947796':'#ec4963',ink,4,[24,24,9,9])
+  rect(-45,-82,90,12,'#ff9c84',ink,3,6);rect(-26,-80,52,7,ink,null,0,4)
+  if(!closed){
+   oval(0,-135,41,40,'#fff8c788')
+   mail(g,0,-134+6*Math.sin(t*4),t,1.44,false)
+   star(32,-160,8,cream,null);star(-30,-112,5,cream,null)
+  }
+  for(const d of [-1,0,1])oval(d*9,-61+Math.abs(d)*4,3.3,4,cream)
+  oval(0,-49,8,6,cream);g.restore()
+ }
+ function specialRoof(g,s,p,t,on){
+  const {path,rect,oval,line}=tools(g),w=p.w
+  const c={petal:'#ff93bd',kite:'#6de4a9',belt:'#ffb752',clock:'#c8a1ff',sand:'#ffcf79',tide:'#50d2ee',boat:'#ee7850'}[p.type]
+  if(!c)return false
+  if(p.type==='boat'){
+   path('M-9 0H'+(w+9)+'l-26 32H17Z','#623c5b',ink,3)
+   for(let i=20;i<w-10;i+=26)oval(i,19,6,6,'#fff2c3',ink,2)
+  }
+  if(p.type==='kite'){
+   g.save();g.translate(w/2,0)
+   path('M-70 5L0 65L70 5Z',c,ink)
+   path('M-45 8L0 65L45 8Z','#ffe570',ink,2)
+   line('M0 65Q-5 85 -27 75T-64 95',ink,2)
+   for(let j=0;j<2;j++){g.translate(-23,j?4:76);path('M-8 -6L8 6V-6L-8 6Z',scarlet,ink,1.5)}
+   g.restore()
+  }
+  const h=p.type==='boat'?10:28
+  rect(0,0,w,h,c,ink,3,8);rect(5,2,w-10,5,'#ffffff88',null,0,3)
+  if(p.type==='clock'){
+   const left=Rooftops.clockLeft(p,s.steps)
+   if(on)rect(2,-5,(w-4)*left/Math.floor(p.period*.72),5,left<35?scarlet:'#66468a')
+  }
+  for(let i=18;i<w-9;i+=32){
+   g.save();g.translate(i,14)
+   if(p.type==='clock'){
+    oval(0,0,10,10,cream,ink,2);g.rotate(s.steps/p.period*6.28);line('M0 -7V0L5 2',ink,2)
+   }
+   if(p.type==='belt'){
+    g.scale(p.dir,1);g.translate(Math.sin(t*9)*4,0)
+    line('M-9 -7l8 7l-8 7M1 -7l8 7l-8 7',ink,3)
+   }
+   if(p.type==='petal'){
+    for(let n=0;n<5;n++){g.rotate(1.257);oval(0,7,4,6,cream,'#ba426c',1.3)}
+    oval(0,0,4,4,'#ffda61')
+   }
+   if(p.type==='kite')line('M-8 6L0 -4L8 6M-6 -2L0 -9L6 -2',ink,2.5)
+   if(p.type==='tide')line('M-13 2q7 -12 13 -3t14 -2',cream,4)
+   if(p.type==='sand'){
+    line('M-6 -4L0 3L6 -4','#ac6133',3)
+    oval(3,16+(t*70+i*3)%32,2.8,4,c)
+   }
+   g.restore()
+  }
+  return true
+ }
  function roof(g,s,p,bottom,t){
   const {rect,oval,line,path,star,gradient}=tools(g)
   const a=cities[s.city],w=p.w,mid=w/2
   g.save();g.translate(p.x,p.y)
   const on=Rooftops.surface(p,s.shadow,s.steps)
   if(!on)g.globalAlpha=.38
+  if(specialRoof(g,s,p,t,on)){g.restore();return}
   if(p.type==='cloud'){
    rect(7,0,w-14,24,'#abe0f7','#427093',2.7,12)
    rect(8,1,w-16,16,'#fffef7',null,0,8)
@@ -796,7 +1168,7 @@ const KittyArt=(()=>{
     if(p.type==='phase'){oval(0,4,7,5,cream);for(let j=-1;j<=1;j++)oval(j*7,-5+3*Math.abs(j),2.5,3,cream)}
     g.restore()
    }
-   if(p.breakAt>0&&on)rect(0,-5,w*(p.breakAt-s.steps)/49,5,scarlet)
+   if(p.breakAt>0&&on)rect(0,-5,w*(p.breakAt-s.steps)/(p.delay||49),5,scarlet)
    g.restore();return
   }
   let h=Math.max(128,bottom-p.y+18)
@@ -831,7 +1203,7 @@ const KittyArt=(()=>{
    rect(mid-33,-22,66,11,'#fd547a',ink,2.6,5);rect(mid-15,-19,31,3,cream)
    line('M'+(mid-8)+' -30l8 -7l8 7',ink,3)
   }
-  if(p.cp)flag(g,45,0,s.check>0,false)
+  if(p.cp)s.daily?flag(g,45,0,s.check>0,false):bell(g,p,s,t)
   g.restore()
  }
  function paint(g,s,w,top,bottom,cam,t,hat,particles){
@@ -840,7 +1212,7 @@ const KittyArt=(()=>{
   g.save();g.translate(-cam,0)
   const visible=(x,l=45)=>x>cam-l&&x<cam+w+45
   for(const p of s.plats)if(visible(p.x,p.w+15))roof(g,s,p,bottom,t)
-  if(visible(s.exit,110))flag(g,s.exit,s.arena.y,!Rooftops.bossAlive(s),true)
+  if(visible(s.exit,110))!s.daily?mailbox(g,s,t):flag(g,s.exit,s.arena.y,!Rooftops.bossAlive(s),true)
   if(visible(40)){
    rect(47,374,9,68,'#c27645',ink,2)
    const {path}=tools(g)
@@ -855,6 +1227,21 @@ const KittyArt=(()=>{
    oval(-6,-8,4,2,'#fff7b4',null,0,-.6);star(21,-18,6,cream,null);g.restore()
   }
   for(const f of s.foes)if(visible(f.x,110))enemy(g,f,t,s.city,s.steps)
+  if(!s.daily){
+   const period=188-s.city*8
+   if(s.city&&Rooftops.bossAlive(s)&&s.battle%period>=period-34){
+    const f=s.foes.at(-1)
+    oval(f.x,412,66+13*Math.sin(t*27),10,'#ff43587a',scarlet,3)
+    rect(f.x-4,f.y-174,8,20,scarlet,cream,2,3);oval(f.x,f.y-147,4.5,4.5,scarlet,cream,2)
+   }
+   for(const a of s.waves){
+    g.save();g.translate(a.x,415);g.scale(Math.sign(a.v),1)
+    line('M-38 -3L0 -4L-6 -28L14 -8',ink,8)
+    line('M-38 -3L0 -4L-6 -28L14 -8',scarlet,5)
+    star(6,-10,8,'#ffeb70',null);g.restore()
+   }
+   if(!s.done)mail(g,s.x-64*s.face,s.y-62-43*Math.max(0,1-Math.abs(s.x-127)/90)+Math.sin(t*5)*6,t,.82)
+  }
   if(s.ground>=0)oval(s.x,s.y,28,5,'#39243642')
   if(s.inv&&s.steps%10<4)g.globalAlpha=.51
   hero(g,s.x,s.y,s.shadow,s.face,Math.abs(s.vx)/5,t,s.vy,s.ground<0,hat)
@@ -882,6 +1269,15 @@ if(typeof module!=='undefined')module.exports=KittyArt
  let data={lang:/^zh/i.test(navigator.language)?0:1,last:1,hat:0,records:{},races:{},sound:true}
  let storage
  try{storage=host?host.storage(key):localStorage;Object.assign(data,JSON.parse(storage.getItem(key)||'{}'))}catch{}
+ // A cleared rooftop still counts. Short-course times and platform offsets don't carry over.
+ if(data.campaign!==2){
+  for(const r of Object.values(data.records)){
+   if(r.time)r.legacyTime=r.time
+   delete r.time
+  }
+  delete data.check
+  data.campaign=2
+ }
  const params=new URLSearchParams(location.search)
  if(/^zh|^en/.test(params.get('lang')))data.lang=Number(params.get('lang').startsWith('en'))
  let saved=true
@@ -889,6 +1285,129 @@ if(typeof module!=='undefined')module.exports=KittyArt
   try{storage.setItem(key,JSON.stringify(data));saved=true}catch{saved=false}
  }
  const L=(cn,en)=>data.lang?en:cn
+ // The postmarks and the letter are unlocked by the same stage records as the map.
+ const chaptersText=[
+  ['午夜来信','Midnight mail','守卫摊开爪子。第一块碎片上写着「小满」。','The guard opens his paw. The first scrap reads “Xiaoman.”'],
+  ['樱花里的日期','A date in bloom','花瓣背后露出邮戳。这封信已经迟了二十年。','Under the petals is a postmark. The letter is twenty years late.'],
+  ['倒着写的地址','Backwards address','把碎片翻过来，墨点读出「住在海上的人」。','Shadow turns the scrap over. “To the one who lives at sea.”'],
+  ['少了一声的钟','The missing chime','守卫把纸递给阿橘。「我们等邮差等了二十年。」','“We’ve waited twenty years for a courier,” says the guard.'],
+  ['失物招领','Lost and found','十位守卫各救下一块纸，一直守在风吹散它的地方。','Ten guards each saved one scrap and stayed where it fell.'],
+  ['沙里的脚印','Tracks in sand','纸上画着十扇窗。每扇窗里都有一只避雨的猫。','Ten windows are sketched on the scrap. A cat shelters in each.'],
+  ['捡星星的人','The star keeper','小满长大后出海了。她在一座灯塔上点灯。','Xiaoman went to sea when she grew up. She lights a lighthouse.'],
+  ['风筝上的名字','A name on a kite','收信人也叫小满。这是小时候的她，写给长大后的信。','Both names are Xiaoman. A child wrote to her grown-up self.'],
+  ['最后一班夜船','The last night boat','香港，维港尽头的旧灯塔。今天是小满最后一个夜班。','The old lighthouse in Hong Kong. Tonight is Xiaoman’s last shift.'],
+  ['天亮以前','Before dawn','天亮了。小满没有锁门。她把钥匙拴在了猫铃上。','At dawn, Xiaoman leaves the door unlocked and ties the key to a cat bell.']
+ ]
+ const pages=`午夜，一封长着翅膀的信敲响了猫窝。|At midnight, a winged letter knocks on the cats’ door.
+「天亮前，送我回家。」信封上却没有地址。|“Get me home by dawn.” But there’s no address.
+阿橘叼起信。风从十个破洞里吹了出来。|Ginger picks it up. Wind whistles through ten holes.
+「你认识路吗？」墨点问。信指了指屋顶。|“Know the way?” asks Shadow. The letter points up.
+屋脊上有枚猫铃，和信上的印记一模一样。|A rooftop bell bears the same mark as the seal.
+阿橘没能敲响紫铃。墨点一跳，整条街都亮了。|Ginger misses the violet bell. Shadow lights up the street.
+一只戴王冠的家伙顺着铃声探出头来。|A crowned creature peeks out at the sound.
+它的爪子底下，压着一小块会动的纸。|A scrap of paper wriggles under its paw.
+信扑向那张纸。「那是我的名字！」|The letter flutters. “That’s my name!”
+「想拿走它？让我看看你们的爪子有多稳。」|“Want this scrap? Show me how steady your paws are.”
+邮筒打了个喷嚏。两只猫滚进东京的花堆。|The mailbox sneezes. Two cats tumble into Tokyo petals.
+「小满！」阿橘喊。整条坡道的猫都回了头。|“Xiaoman!” Every cat on the hill looks up.
+花店奶奶记得这个名字，还记得一条红围巾。|The florist remembers that name and a red scarf.
+小满总把围巾铺在雨棚下，留给流浪猫。|Xiaoman used to lay it out for strays under the awning.
+一块红布挂在樱枝上。墨点纵身跃起。|Red cloth flaps in the cherry tree. Shadow leaps.
+只是条旧丝带，缠着一片硬邦邦的花瓣。|It’s an old ribbon wrapped around a very stiff petal.
+阿橘舔了一口。「呸，是邮票。」|Ginger licks it. “Yuck. A stamp.”
+邮票上有小满的画，一只猫睡在月亮里。|Xiaoman drew a cat asleep inside the moon.
+守卫把一片纸压进了花册。又是它们！|A guard presses paper into a flower book. Them again!
+「手脚轻点，年份已经快看不清啦。」|“Easy now. The date has nearly faded.”
+二十年？阿橘用四只爪子也数不过来。|Twenty years? Ginger runs out of toes.
+「小满还会住在原来的地方吗？」|“Would Xiaoman still live in the same place?”
+塞纳河边有个画摊，挂满了旧日的肖像。|Old portraits line a painter’s stall by the Seine.
+画里有条红围巾，围巾里露出两只小猫耳。|Two little cat ears poke out of a painted red scarf.
+画家认出了信封。「她还托我写过地址。」|“I helped her write the address,” says the painter.
+他递来一张白纸。墨点左看右看，什么也没有。|He hands over a blank page. Shadow squints at it.
+「要从水里看。那孩子总爱反着写字。」|“Try the water. She loved writing backwards.”
+河里倒映出半行字，另外半行游走了。|Half a line shimmers in the water. The rest swims away.
+守卫撑着小伞，追着字一路跑上了屋顶。|A guard chases the words onto a roof, umbrella in paw.
+「别踩湿墨水！从我头上跳过去！」|“Mind the wet ink! Jump over my head!”
+住在海上？伦敦的钟楼寄来了一张船票。|At sea? A London clock tower sends a boat ticket.
+船票写着「第十二声钟响时开船」。|“Sails on the twelfth chime,” it reads.
+两只猫等到第十一声。然后，全城安静了。|Eleven bells ring. Then the whole city falls silent.
+有东西卡在齿轮间。阿橘闻到了旧纸的味道。|Something jams the gears. Ginger smells old paper.
+墨点盯着齿轮，一亮，一暗，一亮……|Shadow watches the gears blink in and out.
+齿轮上刻着小字。「失物请交屋顶守卫。」|Tiny print reads “Take lost items to a roof guard.”
+「失物？」阿橘迟疑了。「不是赃物吗？」|“Lost?” Ginger pauses. “I thought it was stolen.”
+第十二声钟被一只爪子轻轻按住了。|A paw holds back the twelfth chime.
+「再等等，」守卫说，「邮差还没上船。」|“Wait,” says the guard. “The couriers aren’t aboard.”
+墨点举起信。「我们就是邮差！」|Shadow holds up the letter. “We’re the couriers!”
+船停在纽约，一只旧邮袋等在码头上。|An old mailbag waits on a New York pier.
+袋子里塞满了退信。唯独这封，退了十次。|One envelope in the bag has been returned ten times.
+每张退条上都印着同一场暴风雨的日期。|Every slip bears the date of the same storm.
+闪电劈中了屋顶邮局，风把信撕成了碎片。|Lightning struck the roof post office. The wind tore the letter.
+阿橘摸了摸信封的伤口。小翅膀抖了一下。|Ginger touches a torn edge. The little wings tremble.
+「那晚我没能飞过去。」信第一次说起往事。|“I couldn’t fly that night,” the letter whispers.
+「有人替我追，有人替我挡雨。」|“Someone ran after me. Someone kept the rain off.”
+墨点发现，退条背后都是王冠形的爪印。|Crown-shaped paw prints cover the backs of the slips.
+这回阿橘先鞠了一躬。「请把它交给我们。」|This time Ginger bows. “Will you entrust it to us?”
+「接稳了，小邮差。风还没停呢！」|“Hold tight, little couriers. The wind’s still blowing!”
+开罗的风把半张画吹进了沙丘。|Wind buries half a drawing in a Cairo dune.
+「跟紧我。」墨点踩过的沙子开始往下陷。|“Stay close.” The sand sinks under Shadow.
+一串小脚印通向废弃的猫铃铺。|Tiny tracks lead to an abandoned bell shop.
+店里挂着九只铃，第十只躺在沙子里。|Nine bells hang in the shop. A tenth lies in the sand.
+擦掉沙，铃肚里滚出一截红蜡笔。|A red crayon rolls out of the dusty bell.
+蜡笔在画上补了一笔。像窗框，又像笼子。|One red stroke. A window frame, or a cage?
+「窗子有把手。」阿橘指着画。「在里面。」|“A window,” says Ginger. “The latch is on the inside.”
+墨点用鼻子推了推。画里传来一声猫叫。|Shadow nudges it. A meow comes from the page.
+守卫靠着最后一扇窗睡着了，爪下就是画。|A guard naps against the last window, drawing in paw.
+「轻轻叫醒我。别惊动窗里的小家伙。」|“Wake me gently. Don’t scare the little ones inside.”
+悉尼下雨了。两只猫挤在信的小翅膀下。|Sydney rain. Two cats squeeze under the letter’s wings.
+远处一颗星星眨了三下，又眨了三下。|A distant star blinks three times. Then three more.
+「它落水了！」阿橘差点跟着跳下去。|“It fell in!” Ginger nearly jumps in after it.
+「是倒影。」墨点一把拽住阿橘的围巾。|“A reflection!” Shadow grabs Ginger’s scarf.
+老船长说，有个女孩天天把星星捞起来。|A skipper tells of a girl who fishes for stars each day.
+她把星光擦亮，等天一黑就挂在海面上。|She polishes the light and hangs it over the sea at dusk.
+三闪，停一停。再三闪。船跟着它们回家。|Three flashes. A pause. Three more. Boats follow them home.
+「小满以前说，她想给夜里留一盏灯。」|“Xiaoman wanted to leave a light on for the night.”
+守卫口袋里有张照片，只露出半截灯塔。|Half a lighthouse peeks from the guard’s pocket.
+「看准浪头！照片可不能再湿一次。」|“Watch the waves! I can’t get this photo wet again.”
+里约山顶，风筝线绕住了信的左翅。|A kite string catches the letter’s wing above Rio.
+阿橘咬断了线。风筝却没有飞走。|Ginger bites through. The kite stays put.
+它背着一支笔，沿着风写下两个字。|It carries a pen and writes a name on the wind.
+「小满。」墨点认得。和第一张碎片一样。|“Xiaoman.” Shadow knows it from the first scrap.
+「奇怪，第一张是落款。」信小声说。|“Odd. That first scrap was the signature.”
+阿橘把两个名字重叠。连歪掉的笔画都一样。|Ginger lines up the names. Even the crooked stroke matches.
+一个写在「寄给」后面，一个写在「来自」后面。|One follows “To.” The other follows “From.”
+「谁会给自己写信？」阿橘问风筝。|“Who writes a letter to themselves?” Ginger asks the kite.
+风筝把尾巴一甩，指向守卫的旧书包。|The kite points its tail at the guard’s old schoolbag.
+「如果你怕长大以后忘了很重要的事呢？」|“What if you might forget something important when you grow up?”
+威尼斯的夜船只剩最后一班。|One night boat is left in Venice.
+船夫要一枚硬币。两只猫只有一兜鱼。|The boatman wants a coin. The cats have pockets full of fish.
+「那就两条鱼。再讲讲你们要去哪里。」|“Two fish, then. And tell me where you’re headed.”
+「有三下闪光的灯塔。」船夫摇摇头。|“A lighthouse with three flashes.” The boatman shakes his head.
+「这样的灯塔，我能数出一百座。」|“I can name a hundred like that.”
+信急得抖出一粒盐。船夫尝了尝。|A salt crystal falls from the letter. The boatman tastes it.
+「维港的味道。可那座旧灯塔明早就要熄了。」|“Victoria Harbour. But that old light goes out tomorrow.”
+墨点把围巾系紧。窗外的天已经发白。|Shadow tightens her scarf. The sky is paling.
+桥洞下的守卫举着航海图，等得直打哈欠。|Under a bridge, a yawning guard holds out a chart.
+「快上来，我知道去香港的近路！」|“Climb aboard! I know a shortcut to Hong Kong!”
+维港的霓虹里，那盏灯还在闪。|One light still blinks among the neon signs of Hong Kong.
+灯塔里，一个女人在收拾最后一只纸箱。|Inside the tower, a woman packs the last box.
+箱子上搭着一条褪成粉色的红围巾。|A red scarf, faded pink, lies across the lid.
+「小满！」两只猫的叫声被渡轮汽笛盖住了。|“Xiaoman!” A ferry horn drowns out the cats.
+信试着飞起来。最后一个破洞还在漏风。|The letter tries to fly. Air leaks through one last hole.
+阿橘把围巾的一头给了墨点。「一起拉！」|Ginger passes Shadow one end of the scarf. “Pull!”
+围巾兜住了风。信第一次飞得比猫还快。|The scarf fills with wind. The letter overtakes the cats.
+窗里，小满把钥匙插进了锁孔。|Through the window, Xiaoman slides her key into the lock.
+最后一位守卫抬起王冠。里面藏着一小块纸。|The last guard lifts his crown. A scrap sits inside.
+「敲响最后的铃吧。让她听见你们。」|“Ring the last bell. Let her hear you.”`.split('\n').map(line=>line.trim().split('|'))
+ const ending=[
+  ['长大后的小满，','Dear grown-up Xiaoman,'],
+  ['今天下雨，我把围巾借给了一只猫。妈妈说等我长大，就会有自己的房子。','It rained today. I lent a cat my scarf. Mum says I’ll have a place of my own someday.'],
+  ['到那时，能不能留一扇小窗？不用很大，一只猫能钻进来就好。','Could you leave a little window open? Just wide enough for a cat to squeeze through.'],
+  ['还有，要是它带了朋友，也让它进来吧。','And if it brings a friend, please let them in too.'],
+  ['八岁的小满','Love, Xiaoman, age eight']
+ ]
+ const readLine=n=>pages[n-1][data.lang]
+ const chapter=i=>chaptersText[i][data.lang]
+ const reveal=i=>chaptersText[i][data.lang+2]
  const town=i=>cities[i][data.lang],spot=i=>cities[i][9+data.lang]
  const stage=n=>Math.ceil(n/10)+'–'+((n-1)%10+1)
  const best=n=>data.records[n]
@@ -915,7 +1434,14 @@ if(typeof module!=='undefined')module.exports=KittyArt
   }
   set('race','每日赛','Daily race');set('rank','个人榜','My scores');set('pause','暂停','Pause')
   set('left','向左','Left');set('right','向右','Right');set('jump','跳跃','Jump');set('close','关闭','Close')
-  $('#dress').textContent=L('猫咪衣橱','Outfits')
+  $('#dress').textContent=L('衣橱','Outfits')
+  $('#book').textContent=L('信笺','Letters')
+  $('#opening').hidden=!!s.daily
+  if(!s.daily){
+   $('#chapter').textContent=L('天亮前的信','A Letter Before Dawn')+'  /  '+chapter(s.city)
+   $('#line').textContent=readLine(s.level)
+  }
+  $('#marks').innerHTML=(s.gates||[]).map(p=>'<u style="left:'+((p.gate-127)*100/(s.exit-143))+'%;background:'+(['#ff9a39','#ad86fa'][p.target]||'#fff9e6')+'"></u>').join('')
   $('#map span').textContent=town(s.city)+'  '+stage(s.level)
   $('#map').title=L('城市地图','World map')
   $('#route b').textContent=s.daily?L('竞速','Daily'):s.boss?L('首领','Boss'):spot(s.city)
@@ -950,7 +1476,7 @@ if(typeof module!=='undefined')module.exports=KittyArt
  }
  function sound(type){
   if(!data.sound||host?.muted||!audio||audio.state!=='running')return
-  const tone={jump:[292,578,.14],swap:[516,1130,.14],fish:[850,1280,.095],spring:[215,1050,.23],save:[590,928,.26],star:[728,1700,.21],stomp:[227,86,.15],hurt:[291,56,.32],win:[335,1520,.49]}[type]
+  const tone={petal:[527,1250,.2],kite:[435,1510,.26],lock:[288,175,.15],warn:[231,437,.26],jump:[292,578,.14],swap:[516,1130,.14],fish:[850,1280,.095],spring:[215,1050,.23],save:[590,928,.26],star:[728,1700,.21],stomp:[227,86,.15],hurt:[291,56,.32],win:[335,1520,.49]}[type]
   if(!tone)return
   const [a,b,d]=tone,now=audio.currentTime,osc=audio.createOscillator(),gain=audio.createGain()
   osc.type=type==='hurt'||type==='stomp'?'triangle':'sine'
@@ -968,29 +1494,37 @@ if(typeof module!=='undefined')module.exports=KittyArt
   }
   if(e.type==='save'){
    if(!s.daily){
-    data.check={level:s.level,steps:s.steps,shadow:s.shadow,fish:s.fish.map(o=>o.got),stars:s.stars.map(o=>o.got)}
+    data.check={gate:s.passed,level:s.level,steps:s.steps,shadow:s.shadow,fish:s.fish.map(o=>o.got),stars:s.stars.map(o=>o.got)}
     save()
-   }
-   toast(L('中途旗已点亮','Checkpoint!'))
+    const here=s.plats[s.check]
+    const tip=s.level===1&&s.passed===1?L('「天亮前，送我回家。」下一站要用紫猫敲铃。','“Take me home by dawn.” Use Shadow at the next bell.'):bellHint(here.next)
+    toast(L('猫铃 ','Bell ')+s.passed+'/'+s.gates.length+' · '+tip,3100)
+   }else toast(L('中途旗已点亮','Checkpoint!'))
   }
-  if(e.type==='swap'&&!hintShown){
+  if(e.type==='lock'){
+   const dark=s.gates[s.passed].target
+   toast((dark?L('紫铃 · 换成墨点','Violet bell · Use Shadow'):L('橙铃 · 换成阿橘','Orange bell · Use Ginger'))+L('，跳起后松开再跳',' · Jump twice'),2500)
+  }
+  if(e.type==='swap'&&!hintShown&&!s.sign&&(s.daily||s.steps>280)){
    toast(s.shadow?L('黑猫能踩紫色屋顶','Shadow cat · Purple rooftops'):L('橘猫能踩橙色屋顶','Ginger cat · Orange rooftops'),1250)
    hintShown=true
   }
   if(e.type==='hurt'&&s.hp===1)toast(L('还有一颗心！','One heart left!'))
-  if(e.type==='stomp'&&s.boss&&!bossAlive(s))toast(L('守卫倒下了！冲向绿旗','Gate open! Run to the green flag'))
+  if(e.type==='stomp'&&s.boss&&!bossAlive(s))toast(L('拿到碎片了！快去红邮筒','Scrap found! Reach the mailbox'))
  }
  function updateFx(){
   for(const p of fx){p.x+=p.vx;p.y+=p.vy;p.vy+=.21;p.life-=p.decay}
   fx=fx.filter(p=>p.life>0)
  }
  function restore(c){
-  const p=s.plats[s.checkpoint]
-  s.check=s.ground=s.checkpoint;s.x=p.x+55;s.y=s.prev=p.y;s.steps=c.steps;s.shadow=c.shadow
+  const p=s.gates[c.gate-1]
+  if(!p||c.fish?.length!==s.fish.length||c.stars?.length!==s.stars.length){delete data.check;return}
+  s.passed=p.serial;s.check=s.ground=p.index;s.x=p.gate;s.y=s.prev=p.y;s.steps=c.steps;s.shadow=c.shadow
   s.fish.forEach((o,i)=>{if(c.fish[i]){o.got=true;s.fishes++}})
   s.stars.forEach((o,i)=>{if(c.stars[i]){o.got=true;s.got++}})
  }
  function start(n,d=0,fromFlag=false,auto=false,carryInput=false){
+  $('#found').hidden=true
   if(modal.open)modal.close()
   if(!carryInput)release()
   else tap=0
@@ -1008,11 +1542,11 @@ if(typeof module!=='undefined')module.exports=KittyArt
   }
   document.body.classList.toggle('playing',auto)
   labels();hud();clock()
-  if(auto)toast(town(s.city)+'  '+stage(n)+'  ·  '+(s.check?L('从中途旗继续','Continue from flag'):levelHint()),2000)
+  if(auto)toast(introLine(),s.check?2600:5300)
   game.focus({preventScroll:true})
  }
  function levelHint(){
-  if(s.level===1&&!s.daily)return L('往右跳过空隙，冲向绿旗！','Jump the gaps and reach the green flag!')
+  if(!s.daily)return bellHint(s.zones[s.passed]?.kind||'boss')
   const tips=[
    L('踩在怪物头顶就能弹起','Stomp enemies to bounce'),L('红色弹簧送你上云端','Hit the red spring to fly'),
    L('看准移动平台的方向','Time the moving rooftops'),L('裂纹砖会塌，赶紧跳！','Cracked tiles crumble!'),
@@ -1038,10 +1572,10 @@ if(typeof module!=='undefined')module.exports=KittyArt
    return
   }
   const bits=held|tap;tap=0
-  if(!s.started&&!bits)return
+  if(!s.started&&!bits){if(!status.hidden)notice=performance.now()+3600;return}
   if(!s.started&&!document.body.classList.contains('playing')){
    document.body.classList.add('playing')
-   toast(s.check?L('从中途旗继续','Continuing from the flag'):levelHint())
+   toast(s.daily||s.check?introLine():s.level===1?L('天亮前找到收信人 · 敲猫铃存档，跑到红邮筒','Find the recipient by dawn · Ring bells and reach the mailbox'):levelHint(),3000)
   }
   step(s,bits)
   if(s.daily)record(bits)
@@ -1056,7 +1590,7 @@ if(typeof module!=='undefined')module.exports=KittyArt
   for(const e of s.events)effect(e)
   if(s.events.length)hud()
   if(bossAlive(s)&&s.x>s.arena.x-90&&!arenaHint){
-   arenaHint=true;toast(L('从上往下踩守卫，直到绿旗升起！','Stomp the guardian until the flag turns green!'),2600)
+   arenaHint=true;toast(s.city?L('踩守卫的头，跳过红色冲击波！','Bounce on the guard and jump over red waves!'):bellHint('boss'),2600)
   }
   if(s.done)finish()
   else if(s.failed||s.daily&&(s.steps>=9000||log.length>2000))lost()
@@ -1075,11 +1609,16 @@ if(typeof module!=='undefined')module.exports=KittyArt
    return dailyResult(result)
   }
   const old=best(s.level),newHat=s.boss&&!old
-  data.records[s.level]={stars:Math.max(s.got,old?.stars||0),time:Math.min(s.steps,old?.time||Infinity)}
+  data.records[s.level]={...old,stars:Math.max(s.got,old?.stars||0),time:Math.min(s.steps,old?.time||Infinity)}
   data.last=Math.min(100,s.level+1);delete data.check;save()
   if(s.level===100)return victory()
-  next=newHat?150:94
-  const message=newHat?L('获得装扮 · ','Outfit unlocked · ')+town(s.city):L('过关！','Clear! ')+ticksText(s.steps)
+  if(s.boss){
+   next=270
+   toast('');showScrap(newHat)
+   return
+  }
+  next=94
+  const message=L('过关！','Clear! ')+ticksText(s.steps)
   toast(message+'  '+('★'.repeat(s.got)+'☆'.repeat(3-s.got))+'   →   '+town(Math.floor(s.level/10))+' '+stage(s.level+1),4000)
  }
  // Menus share one native dialog. The scene and simulation pause together.
@@ -1114,8 +1653,135 @@ if(typeof module!=='undefined')module.exports=KittyArt
   Towns.sky(g,i,i*10+1,920,-30,405,100,1)
   return canvas
  }
+ function postcard(){
+  const c=make('canvas','','postcard');c.width=880;c.height=312
+  const g=c.getContext('2d'),{path,line,rect,oval,star,gradient}=Towns.tools(g)
+  const plum='#52375d',wine='#a13650',cream='#fff4d0'
+  g.scale(2,2)
+  rect(0,0,440,156,gradient(0,114,'#6054a1','#ffad8c'))
+  oval(334,56,31,31,'#ffcf8e');oval(334,56,25,25,cream)
+  for(let i=0;i<53;i++)star((i*157+4)%440,6+i*73%71,1+i%3,cream,null)
+  for(let i=0;i<29;i++){
+   const h=12+(i*97%38)
+   rect(i*16,110-h,17,h,'#805781')
+   for(let j=7;j<h;j+=9)rect(i*16+4,110-h+j,5,3,'#ffc48b')
+  }
+  rect(0,105,440,51,gradient(105,156,'#e8877e','#5e558a'))
+  for(let i=0;i<36;i++)rect(i*77%440,109+i*109%49,6+i%23,1.4,'#ffe0b6a8')
+  path('M217 36L0 98V41Z M220 36L440 3V61Z','#fff3b092',null)
+  path('M96 147Q131 130 163 131L184 114L266 110Q302 137 341 139L355 147Z',plum,null)
+  path('M190 117L206 46H231L249 117Z',cream,plum,2.7)
+  path('M195 94L238 76L243 93L191 111ZM202 66L232 53L235 64L199 80Z','#de4c58',null)
+  rect(212,99,14,19,plum,null,0,[7,7,0,0])
+  rect(205,26,28,20,'#ffa344',plum,2);oval(219,36,7,7,cream)
+  rect(197,45,44,5,'#d34a5e',plum,2,2)
+  path('M198 26L219 9L241 26Z','#ef5368',plum,2.5)
+  rect(242,95,39,24,cream,plum,2)
+  path('M236 96L252 81H273L287 96Z','#cb4d5d',plum,2)
+  rect(253,99,14,15,'#ffc147',plum,2,3);line('M260 100v14M254 107h12',plum,1.5)
+  for(let x of [36,108,361]){
+   g.save();g.translate(x,118+x%17)
+   path('M-16 0H21L14 7H-9Z',plum,null);path('M-10 -3L4 -21V-3Z',cream,null)
+   g.restore()
+  }
+  // All ten fragments share the same torn edges. The middle pair hides the lighthouse.
+  const pieces=[0,9,1,8,2,7,4,6,3,5]
+  const edge=(i,y)=>i*44+(i===0||i===10?0:(i*53+y*37)%13-6)
+  for(let j=0;j<10;j++){
+   const i=pieces[j],owned=!!best((j+1)*10)
+   let outline='M'+edge(i,0)+' 0'
+   for(let y=0;y<=156;y+=6)outline+='L'+edge(i,y)+' '+y
+   for(let y=156;y>=0;y-=6)outline+='L'+edge(i+1,y)+' '+y
+   path(outline+'Z',owned?null:'#f7e7c9',owned?'#fff4d042':'#ccad8f',1)
+   if(!owned){
+    g.fillStyle='#966c60';g.textAlign='center';g.font='bold 17px system-ui'
+    g.fillText(j+1,i*44+22,84)
+   }
+  }
+  c.setAttribute?.('aria-label',L('逐城拼回的明信片','The postcard pieced together across ten cities'))
+  return c
+ }
+ const scrapCount=()=>chaptersText.filter((_,j)=>best(j*10+10)).length
+ function showScrap(newHat){
+  const card=$('#found')
+  card.replaceChildren(make('strong',town(s.city)+' · '+L('碎片 ','Scraps ')+scrapCount()+'/10'+(newHat?L(' · 新装扮',' · New outfit'):'')),
+   postcard(),p(reveal(s.city)))
+  card.hidden=false
+ }
+ function finalLetter(){
+  const letter=make('article','','letter')
+  const c=make('canvas');c.width=880;c.height=268
+  const g=c.getContext('2d'),{path,line,rect,oval,star,gradient}=Towns.tools(g),ink=Towns.ink
+  g.scale(2,2)
+  rect(0,0,440,134,gradient(0,130,'#9278d1','#ffc08b'))
+  oval(216,73,56,56,'#ffe8a8');oval(216,73,45,45,'#fff4cd')
+  for(let i=0;i<22;i++){
+   const x=i*21,y=50+Math.sin(i*4)*16+Math.min(48,120-Math.abs(i-10)*12)
+   rect(x,y,22,110,'#9e6994')
+   for(let j=0;j<3;j++)rect(x+5,y+7+j*12,5,6,'#ffe9a2')
+  }
+  rect(0,104,440,30,'#ec9a9c')
+  for(let j=0;j<5;j++)rect(124+j*17,106+j*5,126-j*12,2,'#ffecb1')
+  for(let d of [-1,1]){
+   g.save();g.translate(220+d*202,0);g.scale(d,1)
+   rect(-10,-8,60,153,'#ffcf86',ink,3)
+   path('M-10 0H-75Q-53 52 -22 67Q-49 80 -51 134H-10Z','#cf536a')
+   line('M-44 0Q-43 37 -20 60M-30 82L-38 134','#ff95a0',4)
+   rect(-34,63,25,9,'#ffda60',ink,2,4);g.restore()
+  }
+  for(let d of [-1,1]){
+   g.save();g.translate(220+d*31,124);g.scale(d,1)
+   const fur=d>0?'#59526f':'#ff9f39'
+   line('M14 -5Q97 7 70 -27',ink,15);line('M14 -5Q97 7 70 -27',fur,9)
+   oval(0,-15,25,31,fur,ink,3)
+   path('M-28 -48L-27 -78L-12 -66Q0 -69 9 -65L26 -79L27 -48Q31 -27 0 -27Q-33 -27 -28 -48Z',fur)
+   for(let j=-1;j<=1;j++)line('M'+(j*9)+' -64l0 8','#35223455',4)
+   rect(-22,-34,44,9,d>0?'#48d0c6':'#ff5876',ink,2,4);g.restore()
+  }
+  rect(-1,123,442,14,'#985869',ink,3);star(134,31,6,'#fff3d8',null);star(301,16,3,'#fff3d8',null)
+  letter.append(c,...ending.map(pair=>p(pair[data.lang])),make('strong',reveal(9)))
+  return letter
+ }
+ function journal(i=Math.floor((data.last-1)/10)){
+  const entries=make('div','','entries')
+  const stamps=scrapCount()
+  const banner=make('div','','mailstrip')
+  banner.append(stamps?postcard():cityCard(i),make('span',L('碎片 ','Scraps ')+stamps+'/10'))
+  entries.append(make('strong',town(i)+'  ·  '+chapter(i)))
+  for(let n=i*10+1;n<=i*10+10&&unlocked(n);n++){
+   const item=make('p',readLine(n),n===data.last?'now':'')
+   item.prepend(make('b',stage(n)));entries.append(item)
+  }
+  if(best(i*10+10))entries.append(make('strong',reveal(i)))
+  else entries.append(fine(L('通过本城守卫，取回第 ','Get past the guardian for scrap ')+(i+1)+L(' 块信纸。','.')))
+  const prev=button(L('上一章','Previous'),()=>journal(i-1))
+  const after=button(L('下一章','Next'),()=>journal(i+1))
+  prev.disabled=i===0;after.disabled=i===9||!best(i*10+10)
+  open(L('天亮前的信','A Letter Before Dawn'),banner,row(prev,after),entries,
+   ...(i===9&&best(100)?[finalLetter()]:[]),button(L('继续游戏','Resume'),resume,'primary'))
+ }
+ function bellHint(kind){
+  const hints={
+   promenade:['往右跑，跳上屋顶','Run right and jump'],bridges:['跟着鱼群跨过空隙','Follow the fish across gaps'],
+   springs:['踩红色弹簧跃上云端','Bounce on red springs'],petals:['踩花垫，借力弹起','Bounce on blossoms'],
+   lifts:['看准浮梯再起跳','Time the moving lifts'],crumble:['裂砖会塌，马上跳','Jump off cracked tiles fast'],
+   masks:['空中再跳，换成同色猫','Double jump to match colors'],clocks:['钟面消失前跳走','Jump before clocks fade'],
+   trains:['留意传送带方向','Watch the belt arrows'],dunes:['沙子会下沉，快跑','Keep off sinking sand'],
+   surf:['等浪板升高再跳','Jump as the surf rises'],kites:['风筝能送你飞过长街','Ride a kite over the gap'],
+   ferries:['小船会漂，看准落点','Time the drifting boats'],gauntlet:['从上方踩敌人','Bounce on enemies'],
+   neon:['二段跳换猫，踩亮霓虹','Swap cats to match neon'],heights:['高处藏着星星','Look for stars up high'],
+   sprint:['长按跳跃跨大间隙','Hold jump to clear big gaps'],boss:['从上方踩守卫，取回信纸','Bounce on the guard for a scrap']
+  }
+  return hints[kind][data.lang]
+ }
+ function introLine(){
+  if(s.daily)return levelHint()
+  if(s.check)return L('从猫铃继续','Back at the bell')+' · '+bellHint(s.plats[s.check].next)
+  return town(s.city)+' '+stage(s.level)+'  ·  '+readLine(s.level)
+ }
  function report(){
   const lines=['Rooftop Cats · '+L('试玩记录','Playtest report'),L('已过关卡 ','Cleared ')+Object.keys(data.records).length+'/100   ★ '+totalStars()+'/300']
+  lines.push(L('新版通关 ','Story edition clears ')+Object.values(data.records).filter(r=>r.time).length+'/100')
   for(let i=0;i<10;i++){
    const levels=Array.from({length:10},(_,k)=>data.records[i*10+k+1]).filter(Boolean)
    lines.push(town(i)+'   '+levels.length+'/10    ★ '+totalStars(i*10,10)+'/30')
@@ -1123,7 +1789,7 @@ if(typeof module!=='undefined')module.exports=KittyArt
   lines.push('',L('每关最佳记录','Per-stage bests'))
   for(let i=1;i<=100;i++){
    const r=data.records[i]
-   if(r)lines.push(stage(i)+'   '+ticksText(r.time)+'   ★ '+r.stars+'/3')
+   if(r)lines.push(stage(i)+'   '+(r.time?ticksText(r.time):L('旧版','Legacy'))+'   ★ '+r.stars+'/3')
   }
   return lines.join('\n')
  }
@@ -1152,6 +1818,7 @@ if(typeof module!=='undefined')module.exports=KittyArt
   open(L('城市地图','World map'),p(L('已通关 ','Cleared ')+count+'/100　★ '+totalStars()+'/300'),
    button(L('继续冒险  ·  ','Continue  ·  ')+town(Math.floor((data.last-1)/10))+' '+stage(data.last),
     ()=>s.level===data.last&&!s.daily&&!s.done&&!s.failed?resume():runStory(),'primary'),button(L('试玩记录','Playtest report'),playtest),grid)
+  panel.append(button(L('翻阅信笺','Read letters'),()=>journal()))
  }
  function chapters(i){
   const grid=make('div','','tiles')
@@ -1161,12 +1828,12 @@ if(typeof module!=='undefined')module.exports=KittyArt
    btn.disabled=!ok
    const line=make('span')
    line.innerHTML=stars(record?.stars||0);btn.append(line)
-   btn.title=record?ticksText(record.time):ok?stage(n):L('先通过上一关','Finish the previous stage')
+   btn.title=record?.time?ticksText(record.time):ok?stage(n):L('先通过上一关','Finish the previous stage')
    grid.append(btn)
   }
   const desc=unlocked(i*10+1)?L('重玩关卡可以补星，击败首领可解锁装扮。','Replay for stars. Beat the guardian to unlock a look.'):
    L('通过','Beat the ')+town(i-1)+L('的首领关后开放。',' guardian to unlock.')
-  open(town(i)+' · '+spot(i),cityCard(i,'wide'),grid,p(desc),button(L('返回地图','World map'),map,'gold'))
+  open(town(i)+' · '+(unlocked(i*10+1)?chapter(i):spot(i)),cityCard(i,'wide'),grid,p(desc),button(L('返回地图','World map'),map,'gold'))
  }
  function portrait(i){
   const canvas=make('canvas');canvas.width=192;canvas.height=156
@@ -1191,7 +1858,8 @@ if(typeof module!=='undefined')module.exports=KittyArt
   if(modal.open||s.done||s.failed)return
   const record=best(s.level)
   open(town(s.city)+'  '+stage(s.level),p(L('方向键或 A / D 左右跑，长按空格跳得更高。空中再跳一次，切换橘猫和黑猫。橘猫踩橙色平台，黑猫踩紫色平台。踩怪物的头能弹起。','Run with ← → or A / D. Hold Space to jump higher. Jump again in the air to swap cats. Orange roofs hold Ginger, purple roofs hold Shadow. Bounce off enemies.')),
-   fine(s.daily?scoring():record?L('最快用时 ','Best ')+ticksText(record.time)+'    ★ '+record.stars+'/3':levelHint()),
+   ...(!s.daily?[p(L('与猫铃同色就能通过，存档并回一颗心。把信送到红邮筒。','Match each bell to save and regain a heart. Reach the red mailbox.')),button(L('翻阅信笺 · ','Letters · ')+chapter(s.city),()=>journal(s.city),'gold')]:[]),
+   fine(s.daily?scoring():record?.time?L('最快用时 ','Best ')+ticksText(record.time)+'    ★ '+record.stars+'/3':levelHint()),
    button(L('继续游戏','Resume'),resume,'primary'),
    row(button(L('本关重来','Restart'),()=>start(s.level,s.daily)),button(s.daily?L('回到冒险','Story mode'):L('城市地图','Map'),s.daily?runStory:map)),
    row(button(L('猫咪衣橱','Outfits'),wardrobe),button(L("每日赛","Daily race"),dailyMenu)),
@@ -1249,14 +1917,14 @@ if(typeof module!=='undefined')module.exports=KittyArt
   const flag=!s.daily&&s.check
   open(s.hp===0?L('差一点！','So close!'):L('竞速结束','Race over'),
    resultCard(Math.floor(clamp((s.x-127)/(s.exit-143),0,1)*100)+'%'),
-   unavailable?p(L('暂无广告，请稍后再试。你可以免费重试。','No ad available. Try again later or retry for free.')):p(flag?L('中途旗还亮着，从那里再试一次。','Your checkpoint is active. Try again from the flag.'):levelHint()),
-   button(flag?L('免费从中途旗继续','Retry from flag for free'):L('免费重试','Retry for free'),()=>start(s.level,s.daily,!!flag,true),'primary'),
+   unavailable?p(L('暂无广告，请稍后再试。你可以免费重试。','No ad available. Try again later or retry for free.')):p(flag?L('猫铃还亮着，从那里再试一次。','Your bell is still lit. Try again from the bell.'):levelHint()),
+   button(flag?L('免费从猫铃继续','Retry from bell for free'):L('免费重试','Retry for free'),()=>start(s.level,s.daily,!!flag,true),'primary'),
    ...actions,
    row(button(s.daily?L('返回冒险','Story mode'):L('城市地图','World map'),s.daily?runStory:map),button(L('个人榜','My scores'),ranks)))
  }
  function victory(){
   const card=resultCard(L('环游成功！','World complete!'));card.prepend(portrait(10))
-  open(L('十城守卫全部击败','All ten guardians beaten'),card,p(L('已解锁香港皇冠。收集星星 ','Hong Kong crown unlocked! Stars ')+totalStars()+'/300'),
+  open(L('天亮了，信到了','Delivered at dawn'),finalLetter(),postcard(),card,p(L('已解锁香港皇冠。收集星星 ','Hong Kong crown unlocked! Stars ')+totalStars()+'/300'),
    button(L('试玩记录','Playtest report'),playtest),button(L('戴上皇冠','Wear the crown'),()=>{data.hat=10;save();map()},'primary'),
    row(button(L('回去补星','Find stars'),map),button(L('每日赛','Daily race'),dailyMenu)))
  }
@@ -1323,6 +1991,7 @@ if(typeof module!=='undefined')module.exports=KittyArt
   if(document.hidden){host?.active(false);background()}
   else if(!modal.open&&!s.done&&!s.failed)host?.active(true)
  })
+ $('#book').onclick=()=>journal()
  $('#map').onclick=map;$('#rank').onclick=()=>ranks();$('#race').onclick=dailyMenu
  $('#pause').onclick=pause;$('#dress').onclick=wardrobe;$('#close').onclick=resume
  modal.oncancel=e=>{e.preventDefault();resume()}

@@ -180,3 +180,71 @@ body.night #route,body.night .vitals{color:white;text-shadow:0 1px 3px #332540;f
  #route{width:auto}
  #guide{font-size:12px}
 }
+/* Air mail is laid over the sky, away from the first landing. */
+#marks u{position:absolute;top:50%;width:10px;height:14px;border:2px solid var(--ink);border-radius:5px;transform:translate(-50%,-50%)}
+#opening{display:grid;gap:5px;max-width:min(88vw,510px);padding:11px 19px 12px 23px;margin-top:12px;line-height:1.35;background:linear-gradient(var(--paper),var(--paper)) padding-box,repeating-linear-gradient(130deg,#e7697d 0 10px,#ffeac3 10px 20px,#5e92c0 20px 30px,#ffeac3 30px 40px) border-box;border-left:8px solid transparent;outline:2.5px solid var(--ink);border-radius:12px;box-shadow:0 5px var(--ink)}
+#chapter{font-size:15px;color:#97374d;letter-spacing:.035em}
+#chapter:before,#book:before{content:'✉';font-size:1.15em}
+#chapter:before{margin-right:7px}
+#line{font-size:clamp(16px,2vh,21px);font-weight:600}
+#book{background:#fffcdf}
+#status{max-width:min(91vw,650px);font-size:clamp(15px,2vh,21px);text-wrap:balance}
+.entries,.letter{display:grid;gap:12px;line-height:1.55}
+.entries p{display:grid;grid-template-columns:54px auto;align-items:start}
+.entries b{color:#934157;font-variant-numeric:tabular-nums}
+.entries .now,.entries strong{background:#ffe5ca;border-radius:10px;padding:9px 10px}
+.letter{padding:14px;border:2px dashed #bf664e;border-radius:14px;background:#fffdf3;line-height:1.5}
+.letter canvas{display:block;width:100%;border-radius:10px}
+.letter strong,.entries strong{font-size:16px;color:#8c2941}
+.mailstrip{position:relative}
+.mailstrip canvas{display:block;width:100%;border:2px solid var(--ink);border-radius:15px}
+.mailstrip strong,.mailstrip span{position:absolute;left:10px;border-radius:13px;background:var(--paper);padding:4px 10px;border:2px solid var(--ink);box-shadow:0 2px var(--ink);font-size:17px}
+.mailstrip strong{bottom:13px}
+.mailstrip span{top:10px;font-size:14px;background:var(--gold)}
+@media(orientation:portrait){
+ #opening{max-width:min(87vw,445px);padding:9px 13px 10px 15px;gap:3px;margin-top:11px}
+ #chapter{font-size:14px}
+ #line{font-size:clamp(14px,3.95vw,18px)}
+ #status{top:max(15%,calc(var(--top) + 80px))}
+ #guide{max-width:92vw;text-align:center}
+ #marks u{width:7px;height:12px;border-width:1.5px}
+}
+@media(max-height:700px) and (orientation:landscape){
+ #intro{gap:5px;top:max(18%,76px)}
+ #intro .mark{display:none}
+ #opening{margin-top:7px;padding:6px 11px;max-width:min(480px,65vw);gap:1px}
+ #chapter{font-size:13px}
+ #line{font-size:15px}
+ #status{top:12%;font-size:14px;padding:6px 15px}
+}
+@media(max-height:480px) and (orientation:landscape){
+ #intro{top:23%;left:9%;column-gap:18px;row-gap:3px;grid-template-columns:auto auto;align-items:center}
+ #opening{margin:0;grid-area:1/2/3/3;max-width:36vw}
+ #chapter{font-size:12px}
+ #line{font-size:13px}
+ #guide{font-size:12px;max-width:38vw}
+ #status{max-width:62vw;top:9%;margin-top:4px;font-size:13px}
+ #marks u{height:11px;width:6px;border-width:1px}
+}
+@media(max-height:660px) and (orientation:portrait){
+ #opening{margin-top:9px;padding:6px 10px;gap:0}
+ #chapter{font-size:12px}
+ #line{font-size:14px}
+ #guide{font-size:13px}
+}
+@media(max-height:520px) and (orientation:portrait){
+ #intro{top:24%}
+ #intro h1{display:none}
+}
+#found{position:fixed;top:45%;left:50%;width:min(90vw,442px,109vh);border-radius:19px;transform:translate(-50%,-50%);padding:14px 16px;display:grid;gap:9px;pointer-events:none;border:3px solid var(--ink);background:var(--paper);box-shadow:0 6px var(--ink);animation:unfold .45s ease-out}
+@keyframes unfold{from{opacity:.2;transform:translate(-50%,-34%) rotate(-8deg)}}
+#found p{margin:0;font-size:clamp(14px,2vh,18px);line-height:1.4;font-weight:600}
+#found strong{font-size:16px;color:#91384b}
+.postcard{display:block;width:100%;border-radius:12px;border:2px solid var(--ink)}
+.mailstrip:has(.postcard) span{top:auto;bottom:8px;left:8px;font-size:12px}
+header .pill{white-space:nowrap}
+@media(max-width:410px){#race span{display:none}}
+@media(max-height:410px) and (orientation:landscape){
+ #found{top:50%;gap:6px;padding:9px 12px;width:min(80vw,400px)}
+ #found .postcard{width:min(100%,80vh);justify-self:center}
+}
