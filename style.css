@@ -41,7 +41,10 @@ output:empty{display:none}
 #hint{font-size:clamp(18px,2.6svh,25px);font-weight:800;gap:10px;min-height:52px;background:var(--paper);border:3px solid var(--ink);padding:7px 22px;border-radius:40px;box-shadow:0 4px var(--ink)}
 #best{font-size:16px;color:#45544e}
 .primary{background:var(--rose);min-height:54px;padding:6px 34px;font-size:23px}
-#next{min-width:215px}
+#next{position:relative;min-width:215px;min-height:52px;overflow:hidden;font-size:19px}
+#next span{position:relative;z-index:1}
+#next i{position:absolute;inset:0;background:#ff9bb3;transform:scaleX(0);transform-origin:left;pointer-events:none}
+@media(prefers-reduced-motion:reduce){#next i{display:none}}
 dialog{color:var(--ink);background:var(--paper);border:4px solid var(--ink);border-radius:32px;padding:30px max(20px,4%) 24px;width:min(440px,92vw);box-shadow:0 8px var(--ink);text-align:center;max-height:94svh}
 dialog[open]{animation:pop .24s ease-out}
 dialog::backdrop{background:#35273766;backdrop-filter:blur(6px)}

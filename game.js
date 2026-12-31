@@ -52,7 +52,8 @@ const bestKey=()=>kind==='classic'?'best':'best-'+kind
 const best=()=>Number(get(bestKey()))||0
 const isRush=()=>kind==='rush',endless=()=>kind==='survival',short=()=>Modes.length(kind)===5
 const fmt=v=>short()?v.toFixed(1):String(Math.round(v))
-let dish,obstacles,pose,hearts=3,combo=0,elapsed=0,runTime=0,running=false,previous=0,autoAt=0,transition=0
+let dish,obstacles,pose,hearts=3,combo=0,elapsed=0,runTime=0,running=false,previous=0,resultMs=0,transition=0
+const serveDelay=()=>isRush()?460:1100
 const pastryShadow=buffer(960)
 function buildMenus(){
  const add=(k,expanded)=>{
@@ -151,7 +152,10 @@ function ui(){
  $('#hint').hidden=!!cut
  $('#hint span').textContent=warning==='miss'?t('Missed! Try again','没切到，再试一次！'):pin?t('Tap again to cut','再点一下，切开点心'):isRush()&&!running?t('Slice to start','划一刀开始计时'):t('Drag a line to cut','按住并划一刀')
  $('#next').hidden=!cut||isRush()
- $('#next').textContent=finished()?t('See my score','查看总分'):t('Next snack','下一份点心')
+ if(cut&&!isRush()){
+  $('#next span').textContent=finished()?t('Results coming up…','即将结算…'):t('Serving next snack…','自动上菜中…')
+  $('#next').title=t('Tap to skip the wait','点按跳过等待')
+ }
  const tips={
   classic:t('5 snacks  ·  1 cut each','共 5 轮  ·  每轮 1 刀'),
   orders:t('1 percentage point off costs 3 points','占比每差 1 个百分点扣 3 分'),
@@ -162,7 +166,7 @@ function ui(){
  }
  const status=short()&&scores.length?t('Average  ·  ','当前均分  ·  ')+fmt(total):best()?t('Best  ·  ','最高纪录  ·  ')+fmt(best()):tips[kind]
  $('#best').textContent=target!==null?t('Score to beat  ·  ','挑战目标  ·  ')+fmt(target)+(short()&&scores.length?'    ·    '+status:''):status
- board.ariaLabel=cut?t('Cut complete. Enter to continue.','已切开，回车继续'):t('Slice the '+names[dish.id][0]+'. Arrow keys aim, Enter cuts.','切开'+names[dish.id][1]+'，方向键瞄准，回车切开。')
+ board.ariaLabel=cut?(finished()?t('Showing your results shortly.','即将显示成绩。'):t('The next snack arrives automatically.','下一份点心会自动上桌。')):t('Slice the '+names[dish.id][0]+'. Arrow keys aim, Enter cuts.','切开'+names[dish.id][1]+'，方向键瞄准，回车切开。')
  rules()
 }
 const finished=()=>endless()?hearts===0:short()?scores.length===5:runTime>=Modes.duration
@@ -243,10 +247,11 @@ function draw(){
  if(pin&&!cut){const {oval}=Art.tools(c);oval(pin.x,pin.y,10,10,'#ff819c',Art.ink,4)}
 }
 const paused=()=>document.hidden||$('#rules').open||$('#picker').open||mode==='done'
+const needsFrame=()=>mode==='cut'||running||(mode==='playing'&&dish.speed)
 function pause(){cancelAnimationFrame(frame);frame=0;previous=0}
 function resume(){
  pause()
- if(!paused()&&((mode==='playing'&&dish.speed)||running)){
+ if(!paused()&&needsFrame()){
   previous=performance.now();frame=requestAnimationFrame(loop)
  }
 }
@@ -257,12 +262,17 @@ function loop(now){
  if(running){
   runTime+=delta;tickClock()
   if(finished()){finish();return}
-  if(cut&&runTime>=autoAt){stage++;reset();return}
+ }
+ // Count only visible play time. Resetting or changing modes cancels this loop.
+ if(mode==='cut'){
+  resultMs+=delta
+  if(resultMs>=serveDelay()){next();return}
+  if(!isRush())$('#next i').style.transform='scaleX('+resultMs/serveDelay()+')'
  }
  if(mode==='playing'&&dish.speed){
    elapsed+=delta;pose=Modes.pose(dish,elapsed);draw()
  }
- if(running||mode==='playing'&&dish.speed)frame=requestAnimationFrame(loop)
+ if(needsFrame())frame=requestAnimationFrame(loop)
 }
 function startRush(){
  if(!isRush()||running||mode!=='playing')return
@@ -281,8 +291,11 @@ function slice(n){
  scores.push({...r,hit,id:dish.id,seed:dish.seed})
  combo=r.combo
  if(endless()&&!r.pass)hearts--
- if(isRush())autoAt=runTime+460
- else pause()
+ resultMs=0
+ if(!isRush()){
+  $('#next i').style.transform='scaleX(0)'
+  resume()
+ }
  pop(r.points>=90&&!hit);cats();ui()
  if(motion()&&r.points>=97){
   document.querySelectorAll('.kitty').forEach(el=>el.animate([{transform:'translateY(0)'},{transform:'translateY(-12%) rotate(-5deg)'},{transform:'translateY(0)'}],{duration:420,easing:'ease-in-out'}))
@@ -334,7 +347,7 @@ board.onkeydown=e=>{
  ui();draw()
 }
 function next(){
- if(mode!=='cut'||isRush())return
+ if(mode!=='cut')return
  const focus=$('#next').matches(':focus-visible')||board.matches(':focus-visible')
  if(finished())return finish()
  stage++;reset();if(focus)board.focus({preventScroll:true})
