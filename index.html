@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Halfies • One cut, two hungry cats</title>
+<meta name="description" content="Cut five snacks in half for two hungry cats. Can you get a perfect 50/50? Send the same five cuts to a friend.">
+<meta property="og:title" content="Halfies • One cut, two hungry cats">
+<meta property="og:type" content="website">
+<meta property="og:description" content="Five snacks. One cut each. Can you split them 50/50?">
+<meta property="og:image" content="https://kungleet.github.io/halfies/halfies.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#b3e8d7">
+<link rel="icon" href="icon.svg">
+<link rel="preload" href="baloo-2-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script defer src="art.js"></script>
+<script defer src="engine.js"></script>
+<script defer src="game.js"></script>
+</head>
+<body>
+<header>
+  <div class="brand"><img alt="" src="icon.svg">Halfies</div>
+  <nav>
+    <button id="lang">中文</button>
+    <button id="sound" aria-label="Mute">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9H7L13 4V20L7 15H3Z" fill="currentColor"/><path id="waves" d="M16 8Q20 12 16 16M19 5Q26 12 19 19"/></svg>
+    </button>
+    <button id="help" aria-label="How to play">?</button>
+  </nav>
+</header>
+<main>
+ <div class="intro">
+   <div id="rounds"><strong id="counter"></strong><span id="dots" aria-hidden="true"></span></div>
+   <h1 id="call" aria-live="polite"></h1>
+   <div id="sub"></div>
+ </div>
+ <section id="table">
+   <div class="kitty" id="l"><canvas width="520" height="480" aria-hidden="true"></canvas><output></output></div>
+   <div id="dish">
+     <canvas id="plate" width="1200" height="1200" aria-hidden="true"></canvas>
+     <canvas id="board" tabindex="0" width="1200" height="1200" role="application" aria-describedby="hint"></canvas>
+   </div>
+   <div class="kitty" id="r"><canvas width="520" height="480" aria-hidden="true"></canvas><output></output></div>
+ </section>
+ <div id="below">
+   <div id="hint"><svg width="30" height="30" viewBox="0 0 32 32"><path d="M3 23L6 20M10 16L13 13M17 9L20 6" stroke-width="3"/><path d="M12 23Q10 20 13 20L17 22V11Q19 7 21 11V16Q26 15 29 19V24L26 29H17Z" fill="#fff9e7"/></svg><span></span></div>
+   <button class="primary" id="next" hidden></button>
+   <div id="best"></div>
+ </div>
+</main>
+<dialog id="rules" aria-labelledby="how"><button class="cross" aria-label="Close">×</button>
+  <h2 id="how"></h2><ol id="steps"></ol><p id="keys"></p>
+  <button class="primary" id="ok"></button>
+  <a class="hire" href="https://x.com/kunlee2024" target="_blank" rel="noopener noreferrer"></a>
+</dialog>
+<dialog id="finish" aria-labelledby="results">
+  <h2 id="results"></h2>
+  <div class="number"><b id="score"></b> / 100</div>
+  <div id="verdict"></div>
+  <div id="breakdown"></div>
+  <button class="primary" id="again"></button>
+  <div id="share"><button id="copy"></button><a id="post" target="_blank" rel="noopener noreferrer"></a></div>
+  <input id="manual" readonly hidden aria-label="Challenge link">
+  <a class="hire" href="https://x.com/kunlee2024" target="_blank" rel="noopener noreferrer"></a>
+</dialog>
+</body>
+</html>
