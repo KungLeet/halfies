@@ -1,16 +1,19 @@
 'use strict'
-;(()=>{
+;(async()=>{
+ const host=globalThis.RooftopHost
+ if(host)await host.ready
  const $=q=>document.querySelector(q), game=$('#world'), ctx=game.getContext('2d',{alpha:false})
  const modal=$('#modal'), panel=$('#panel'), status=$('#status')
  const {create,clamp,day,dailyLevel,ticksText,step,bossAlive}=Rooftops
  const cities=Towns.cities, key='halfies.cats.v1', api='https://halfies-tiny.lovablecup128.chatgpt.site/api/race'
  let data={lang:/^zh/i.test(navigator.language)?0:1,last:1,hat:0,records:{},races:{},sound:true}
- try{Object.assign(data,JSON.parse(localStorage.getItem(key)||'{}'))}catch{}
+ let storage
+ try{storage=host?host.storage(key):localStorage;Object.assign(data,JSON.parse(storage.getItem(key)||'{}'))}catch{}
  const params=new URLSearchParams(location.search)
  if(/^zh|^en/.test(params.get('lang')))data.lang=Number(params.get('lang').startsWith('en'))
  let saved=true
  function save(){
-  try{localStorage.setItem(key,JSON.stringify(data));saved=true}catch{saved=false}
+  try{storage.setItem(key,JSON.stringify(data));saved=true}catch{saved=false}
  }
  const L=(cn,en)=>data.lang?en:cn
  const town=i=>cities[i][data.lang],spot=i=>cities[i][9+data.lang]
@@ -21,6 +24,9 @@
  const race=d=>data.races[d]
  let s,cam=0,lift=0,fx=[],next=0,notice=0,log=[],ghost=null,rival=null,arenaHint=false,hintShown=false
  let held=0,tap=0,keys=new Set(),touches=new Map(),audio=null,stamp=0,stack=0
+ let storyTicks=0,losses=0,offerAfter=3600,adBusy=false,master=null
+ function syncSound(){if(master)master.gain.value=data.sound&&!host?.muted?1:0}
+ host?.onMute(syncSound)
  const heart=on=>'<svg viewBox="0 0 24 24"><path fill="'+(on?'#ff5578':'#ffeeda')+'" d="M12 21C-10 6 7-3 12 6C17-3 34 6 12 21Z"/></svg>'
  const stars=n=>[1,2,3].map(i=>'<svg viewBox="0 0 24 24"><path fill="'+(i<=n?'#ffdb3c':'#fff7e5')+'" d="M12 1 15.4 8 23 9 17.5 14.5 19 22 12 18.4 5 22 6.5 14.5 1 9 8.6 8Z"/></svg>').join('')
  const fishIcon='<svg viewBox="0 0 30 24"><path fill="#ffcb46" d="M8 9 1 5v14l7-4q10 9 21-3Q18 0 8 9Z"/><circle cx="21" cy="11" r="1" fill="currentColor"/></svg>'
@@ -63,20 +69,22 @@
   status.hidden=!msg;status.textContent=msg;notice=performance.now()+time
  }
  function prepareAudio(){
-  if(!data.sound)return
-  try{audio??=new AudioContext()
+  if(!data.sound||host?.muted)return
+  try{if(!audio){
+    audio=new AudioContext();master=audio.createGain();master.connect(audio.destination);syncSound()
+   }
    if(audio.state==='suspended')audio.resume().catch(()=>{})
   }catch{}
  }
  function sound(type){
-  if(!data.sound||!audio||audio.state!=='running')return
+  if(!data.sound||host?.muted||!audio||audio.state!=='running')return
   const tone={jump:[292,578,.14],swap:[516,1130,.14],fish:[850,1280,.095],spring:[215,1050,.23],save:[590,928,.26],star:[728,1700,.21],stomp:[227,86,.15],hurt:[291,56,.32],win:[335,1520,.49]}[type]
   if(!tone)return
   const [a,b,d]=tone,now=audio.currentTime,osc=audio.createOscillator(),gain=audio.createGain()
   osc.type=type==='hurt'||type==='stomp'?'triangle':'sine'
   osc.frequency.setValueAtTime(a,now);osc.frequency.exponentialRampToValueAtTime(b,now+d)
   gain.gain.setValueAtTime(.0001,now);gain.gain.linearRampToValueAtTime(.055,now+.009);gain.gain.exponentialRampToValueAtTime(.0001,now+d)
-  osc.connect(gain).connect(audio.destination);osc.start();osc.stop(now+d+.02)
+  osc.connect(gain).connect(master);osc.start();osc.stop(now+d+.02)
  }
  function effect(e){
   sound(e.type)
@@ -116,6 +124,7 @@
   else tap=0
   toast('');fx=[];next=0;cam=0;lift=0;stack=0;log=[];arenaHint=false;ghost=null
   s=create(n,d)
+  host?.active(!document.hidden)
   if(!d){
    data.last=n
    if(fromFlag&&data.check?.level===n)restore(data.check)
@@ -163,6 +172,14 @@
   }
   step(s,bits)
   if(s.daily)record(bits)
+  else{
+   storyTicks++
+   const surface=s.plats[s.ground]
+   if(!s.failed&&surface&&['roof','goal','spring'].includes(surface.type)&&
+     s.x>=surface.x+20&&s.x<=surface.x+surface.w-20){
+    s.safe={ground:s.ground,x:s.x}
+   }
+  }
   for(const e of s.events)effect(e)
   if(s.events.length)hud()
   if(bossAlive(s)&&s.x>s.arena.x-90&&!arenaHint){
@@ -172,6 +189,7 @@
   else if(s.failed||s.daily&&(s.steps>=9000||log.length>2000))lost()
  }
  function finish(){
+  host?.active(false)
   if(s.daily){
    const result=Rooftops.replay(s.daily,log)
    if(!result)return lost()
@@ -204,15 +222,17 @@
  }
  function row(...nodes){const div=make('div','','row');div.append(...nodes);return div}
  function open(title,...nodes){
+  host?.active(false)
   release();toast('');$('#title').textContent=title;panel.replaceChildren(...nodes)
   if(!modal.open)modal.showModal()
   modal.scrollTop=0
  }
  function resume(){
+  if(adBusy)return
   if(s.done&&!next||s.failed||s.daily&&(s.steps>=9000||log.length>2000)){
    if(s.daily)runDaily()
    else start(s.level,0,true)
-  }else{modal.close();game.focus({preventScroll:true})}
+  }else{modal.close();host?.active(!s.done&&!document.hidden);game.focus({preventScroll:true})}
  }
  function cityCard(i,cls){
   const canvas=make('canvas','',cls);canvas.width=430;canvas.height=200
@@ -278,9 +298,9 @@
    button(L('继续游戏','Resume'),resume,'primary'),
    row(button(L('本关重来','Restart'),()=>start(s.level,s.daily)),button(s.daily?L('回到冒险','Story mode'):L('城市地图','Map'),s.daily?runStory:map)),
    row(button(L('猫咪衣橱','Outfits'),wardrobe),slice),
-   row(button(data.sound?L('音效开','Sound on'):L('音效关','Sound off'),()=>{data.sound=!data.sound;save();pause()}),
+   row(button(data.sound?L('音效开','Sound on'):L('音效关','Sound off'),()=>{data.sound=!data.sound;syncSound();save();pause()}),
     button(L('English','中文'),()=>{data.lang=1-data.lang;save();labels();pause()})),
-   fine(saved?L('闯关进度保存在当前浏览器。','Progress stays in this browser.'):L('当前浏览器无法保存进度。','Storage is unavailable.')))
+   fine(saved?(host?L('进度已自动保存。','Progress saved.'):L('闯关进度保存在当前浏览器。','Progress stays in this browser.')):L('当前浏览器无法保存进度。','Storage is unavailable.')))
  }
  function resultCard(text){
   const card=make('div','','result')
@@ -288,13 +308,49 @@
   card.append(make('strong',text),fine(town(s.city)+'  '+stage(s.level)+'  ·  '+ticksText(s.steps)+'  ·  '+s.fishes+L(' 条鱼',' fish')))
   return card
  }
- function lost(){
+ // A rescue returns to the last solid rooftop with the same boss and collectibles.
+ // Never alter the physics or the input log of a ranked run.
+ function rescue(run,cost){
+  if(run!==s||!s.failed||s.daily||s.rescued||s.fishes<cost||adBusy)return
+  const spot=s.safe||{ground:s.check,x:s.check?s.plats[s.check].x+55:127}
+  const roof=s.plats[spot.ground]
+  let x=spot.x
+  if(roof.spike&&Math.abs(x-roof.x-roof.spike)<42)x=roof.x+24
+  Object.assign(s,{x,y:roof.y,prev:roof.y,ground:spot.ground,vx:0,vy:0,grace:6,held:0,buffer:0,
+   inv:150,hp:1,air:true,failed:false,rescued:true,fishes:s.fishes-cost})
+  release();stack=0;hud();clock();modal.close();game.focus({preventScroll:true})
+  host?.active(!document.hidden)
+  toast(cost?L('用 6 条鱼复活！','Revived for 6 fish!'):L('广告奖励已到账，复活成功！','Ad complete! You’re back!'),1750)
+ }
+ async function requestLife(run){
+  if(adBusy||s!==run||!s.failed||s.daily||s.rescued||!host?.canReward)return
+  adBusy=true
+  $('#close').disabled=true
+  panel.replaceChildren(p(L('正在加载广告…','Loading ad…')))
+  let earned=false
+  try{earned=await host.showReward()}catch{}
+  adBusy=false
+  $('#close').disabled=false
+  if(s!==run)return
+  if(earned)rescue(run,0)
+  else lost(true)
+ }
+ function lost(unavailable=false){
   s.failed=true
+  if(!s.daily&&!unavailable)losses++
+  const run=s
+  const canRescue=!s.daily&&!s.rescued&&s.hp===0
+  const offer=canRescue&&!unavailable&&host?.canReward&&losses%2===0&&storyTicks>=offerAfter
+  if(offer)offerAfter=storyTicks+10800
+  const actions=[]
+  if(canRescue&&s.fishes>=6)actions.push(button(L('用 6 条鱼复活','Revive for 6 fish'),()=>rescue(run,6),'primary'))
+  if(offer)actions.push(button(L('看广告复活一次','Watch ad to revive once'),()=>requestLife(run),'primary'))
   const flag=!s.daily&&s.check
   open(s.hp===0?L('差一点！','So close!'):L('竞速结束','Race over'),
    resultCard(Math.floor(clamp((s.x-127)/(s.exit-143),0,1)*100)+'%'),
-   p(flag?L('中途旗还亮着，从那里再试一次。','Your checkpoint is active. Try again from the flag.'):levelHint()),
-   button(flag?L('从中途旗继续','Retry from flag'):L('再试一次','Try again'),()=>start(s.level,s.daily,!!flag,true),'primary'),
+   unavailable?p(L('暂无广告，请稍后再试。你可以免费重试。','No ad available. Try again later or retry for free.')):p(flag?L('中途旗还亮着，从那里再试一次。','Your checkpoint is active. Try again from the flag.'):levelHint()),
+   button(flag?L('免费从中途旗继续','Retry from flag for free'):L('免费重试','Retry for free'),()=>start(s.level,s.daily,!!flag,true),'primary'),
+   ...actions,
    row(button(s.daily?L('返回冒险','Story mode'):L('城市地图','World map'),s.daily?runStory:map),button(L('每日榜','Daily ranks'),ranks)))
  }
  function victory(){
@@ -429,7 +485,10 @@
  addEventListener('keyup',e=>{keys.delete(e.code);readKeys()})
  function background(){release();if(s.started&&!s.failed&&!s.done)pause()}
  addEventListener('blur',background)
- document.addEventListener('visibilitychange',()=>{if(document.hidden)background()})
+ document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){host?.active(false);background()}
+  else if(!modal.open&&!s.done&&!s.failed)host?.active(true)
+ })
  $('#map').onclick=map;$('#rank').onclick=()=>ranks();$('#race').onclick=dailyMenu
  $('#pause').onclick=pause;$('#dress').onclick=wardrobe;$('#close').onclick=resume
  modal.oncancel=e=>{e.preventDefault();resume()}
@@ -467,7 +526,7 @@
  let lastPaint=0
  function frame(now){
   const dt=Math.min(100,now-stamp);stamp=now
-  if(!modal.open&&!document.hidden){
+  if(!modal.open&&!document.hidden&&!adBusy){
    stack+=dt
    while(stack>=1000/60&&!modal.open){stack-=1000/60;tick()}
    if(!status.hidden&&notice<now)status.hidden=true
