@@ -1,97 +1,56 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Halfies • Draw it. Split it.</title>
-<meta name="description" content="Draw a cookie. Cut it 50/50. Pass the exact same cookie to a friend and compare cuts.">
-<meta property="og:title" content="Halfies • Draw it. Split it.">
-<meta property="og:type" content="website">
-<meta property="og:description" content="Can you cut a dinosaur cookie exactly in half? Draw your own challenge for a friend.">
-<meta property="og:image" content="https://kungleet.github.io/halfies/duel-cover.png">
+<title>Halfies · 猫咪环游记</title>
+<meta name="description" content="两只猫，十座城，100 关。飞越屋顶，空中换猫，挑战每日竞速榜。">
+<meta property="og:title" content="Halfies · Rooftop Cats">
+<meta property="og:description" content="Jump twice to swap cats. Run the rooftops of 10 cities in 100 stages.">
+<meta property="og:image" content="https://kungleet.github.io/halfies/rooftops.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#b3e8d7">
+<meta name="theme-color" content="#62ccfa">
 <link rel="icon" href="icon.svg">
-<link rel="preload" href="baloo-2-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=4">
-<script defer src="art.js"></script>
-<script defer src="engine.js"></script>
-<script defer src="modes.js?v=2"></script>
-<script defer src="qr.js"></script>
-<script defer src="cookies.js?v=4"></script>
-<script defer src="duel.js?v=4"></script>
-<script defer src="game.js?v=4"></script>
+<script>
+const entryParams=new URLSearchParams(location.search)
+if(['draw','rush','classic','orders','survival','spin','bombs'].includes(entryParams.get('mode'))||
+ (!entryParams.has('mode')&&(entryParams.has('s')||entryParams.has('beat')||location.hash.startsWith('#p=')))){
+ location.replace('arcade.html'+location.search+location.hash)
+}
+</script>
+<link rel="stylesheet" href="world.css?v=5">
+<script defer src="run.js?v=5"></script>
+<script defer src="towns.js?v=5"></script>
+<script defer src="sprites.js?v=5"></script>
+<script defer src="world.js?v=5"></script>
 </head>
 <body>
+<canvas tabindex="0" id="world" role="application" aria-label="猫咪横版闯关"></canvas>
 <header>
-  <div class="logoBox"><div class="brand"><img alt="" src="icon.svg">Halfies</div><div id="feature"></div></div>
-  <div id="modes" role="group" aria-label="Game modes"></div>
-  <nav>
-    <button id="lang">中文</button>
-    <button id="sound" aria-label="Mute">
-      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9H7L13 4V20L7 15H3Z" fill="currentColor"/><path id="waves" d="M16 8Q20 12 16 16M19 5Q26 12 19 19"/></svg>
-    </button>
-    <button id="help" aria-label="How to play">?</button>
-  </nav>
+ <div class="leftTop">
+  <button id="map" class="pill"><svg viewBox="0 0 24 24"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3Z" fill="#93e4bd"/><path d="M9 2v17m6-14v17"/></svg><span></span></button>
+  <div class="vitals"><div id="hearts"></div><span id="fish"></span><span id="stars"></span></div>
+ </div>
+ <div class="topRight">
+  <button id="race" class="pill"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="9" fill="#fff8da"/><path d="M9 2h6M12 2v3m7 1 2-2m-9 9 4-4"/></svg><span></span></button>
+  <button id="rank" class="pill"><svg viewBox="0 0 24 24"><path d="M5 3H19Q19 16 12 16Q5 16 5 3Z" fill="#ffce45"/><path d="M5 5H1Q1 11 7 11M19 5h4Q23 11 17 11M12 16v4M7 21h10"/></svg><span></span></button>
+  <button id="pause" class="pill"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="5"/></svg></button>
+ </div>
 </header>
-<main>
- <div class="intro">
-   <div id="rounds"><strong id="counter"></strong><span id="dots" aria-hidden="true"></span><span id="hearts" hidden></span><span id="timer" hidden></span></div>
-   <h1 id="call" aria-live="polite"></h1>
-   <div id="sub"></div><div id="track" hidden><div></div></div>
- </div>
- <section id="table">
-   <div class="kitty" id="l"><canvas width="520" height="480" aria-hidden="true"></canvas><output></output></div>
-   <div id="dish">
-     <canvas id="plate" width="1200" height="1200" aria-hidden="true"></canvas>
-     <canvas id="board" tabindex="0" width="1200" height="1200" role="application" aria-describedby="hint"></canvas>
-   </div>
-   <div class="kitty" id="r"><canvas width="520" height="480" aria-hidden="true"></canvas><output></output></div>
- </section>
- <div id="below">
-   <button id="hint"><svg width="30" height="30" viewBox="0 0 32 32"><path d="M3 23L6 20M10 16L13 13M17 9L20 6" stroke-width="3"/><path d="M12 23Q10 20 13 20L17 22V11Q19 7 21 11V16Q26 15 29 19V24L26 29H17Z" fill="#fff9e7"/></svg><span></span></button>
-   <button id="next" hidden><span></span><i aria-hidden="true"></i></button>
-   <div id="duelBar" hidden>
-     <button id="swap"><svg viewBox="0 0 24 24"><path d="M21 10A9 9 0 1 0 19 18M21 4V10H15"/></svg><span></span></button>
-     <button id="make"><svg viewBox="0 0 24 24"><path d="M4 14L16 2L22 8L10 20L2 22Z" fill="#ffcd53"/><path d="M4 14L10 20M13 5L19 11"/></svg><span></span></button>
-     <button id="invite"><svg viewBox="0 0 24 24"><path d="M8 10l9 -5M8 14l9 5"/><circle cx="5" cy="12" r="3" fill="#fff"/><circle cx="18" cy="5" r="3" fill="#fff"/><circle cx="18" cy="19" r="3" fill="#fff"/></svg><span></span></button>
-   </div>
-   <div id="best"></div>
- </div>
-</main>
-<dialog id="rules" aria-labelledby="how"><button class="cross" aria-label="Close">×</button>
-  <h2 id="how"></h2><ol id="steps"></ol><p id="keys"></p>
-  <button class="primary" id="ok"></button>
-  <a class="hire" href="https://x.com/kunlee2024" target="_blank" rel="noopener noreferrer"></a>
+<div id="route"><b></b><div><i></i><em></em></div><span id="clock"></span></div>
+<div id="intro">
+ <div class="mark"><img src="icon.svg" alt="">Halfies</div>
+ <h1></h1>
+ <div id="guide"></div>
+</div>
+<div id="status" role="status" hidden></div>
+<div id="footer">
+ <div id="direction"><button id="left" data-bit="1"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8" stroke-width="5"/></svg></button><button id="right" data-bit="2"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8" stroke-width="5"/></svg></button></div>
+ <button id="jump" data-bit="4"><svg viewBox="0 0 24 24"><path d="M4 16l8-9 8 9" stroke-width="4"/></svg><span></span></button>
+</div>
+<div id="startTools"><button id="dress"></button><a href="arcade.html?mode=draw" id="arcade"></a></div>
+<dialog id="modal" aria-labelledby="title">
+ <div class="hd"><h2 id="title"></h2><button id="close" class="pill">×</button></div>
+ <div id="panel"></div>
 </dialog>
-<dialog id="finish" aria-labelledby="results">
-  <h2 id="results"></h2>
-  <div class="number"><b id="score"></b><span id="unit"></span></div>
-  <div id="verdict"></div>
-  <div id="breakdown"></div>
-  <div id="actions"><button class="primary" id="again"></button><button id="change"></button></div>
-  <div id="share"><button id="copy"></button><a id="post" target="_blank" rel="noopener noreferrer"></a></div>
-  <input id="manual" readonly hidden aria-label="Challenge link">
-  <a class="hire" href="https://x.com/kunlee2024" target="_blank" rel="noopener noreferrer"></a>
-</dialog>
-<dialog id="picker" aria-labelledby="choose"><button class="cross" aria-label="Close">×</button>
-  <h2 id="choose"></h2><div id="choices"></div>
-</dialog>
-<dialog id="editor" aria-labelledby="drawLabel">
- <button class="cross" aria-label="Close">×</button>
- <h2 id="drawLabel"></h2><div id="penTip"></div>
- <canvas id="pad" width="820" height="820" role="img"></canvas>
- <div id="brushes"><div id="flavors"></div><button id="undo"></button><button id="wipe"></button></div>
- <button class="primary" id="bake"></button>
-</dialog>
-<dialog id="card" aria-labelledby="inviteTitle">
- <button class="cross" aria-label="Close">×</button>
- <h2 id="inviteTitle"></h2>
- <canvas id="poster" width="1080" height="1296" role="img"></canvas>
- <button id="nativeShare" class="primary" hidden></button>
- <div id="cardButtons"><button id="link"></button><button id="saveImage"></button><a id="tweet" target="_blank" rel="noopener noreferrer"></a></div>
- <input id="inviteURL" readonly hidden aria-label="Challenge link">
- <small id="note"></small>
-</dialog>
-</body>
-</html>
+</body></html>
