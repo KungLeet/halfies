@@ -212,3 +212,113 @@ main{padding-bottom:1.7svh}
  #share>*{min-height:42px;font-size:15px!important}
  #finish{padding:22px 16px}
 }
+/* Draw & duel */
+.logoBox,#feature button,#duelBar,#duelBar button,#flavors,#brushes,#cardButtons{display:flex;align-items:center;justify-content:center;gap:10px}
+.logoBox{gap:22px}
+#feature button{padding:0 15px;background:#ffda69;gap:6px}
+#feature button[aria-pressed=true]{background:#ff95ae;box-shadow:0 2px var(--ink);transform:translateY(2px)}
+body[data-mode=draw]{--mint:#b4e8da}
+body[data-mode=draw] #call b{white-space:nowrap}
+body[data-mode=draw] #below{gap:1.8svh;min-height:clamp(84px,12svh,116px)}
+body[data-mode=draw] output{font-size:clamp(19px,3svh,30px)}
+#duelBar button{min-height:52px;gap:8px;padding:4px 21px;font-size:20px}
+#duelBar button svg{width:23px;height:23px}
+#duelBar #make{background:#ffda69}
+#duelBar #invite{background:#ff94ae}
+.crumb{position:absolute;z-index:5;width:2%;height:3%;top:50%;left:49%;border-radius:3px;pointer-events:none}
+body[data-mode=draw] #dish{overflow:visible}
+body[data-mode=draw] main{overflow-x:clip}
+#editor,#card{width:min(94vw,470px);padding:23px 22px 24px;max-height:96svh}
+#editor h2,#card h2{font-size:31px;padding-inline:20px;margin-bottom:8px}
+#penTip,#note{display:block;color:#674953;line-height:1.4;font-size:16px}
+#pad{cursor:crosshair;display:block;width:min(100%,49svh);height:auto;aspect-ratio:1;margin:14px auto;border:2px dashed #b08470;border-radius:20px;touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;background:radial-gradient(circle,#cbaa905e 1.2px,transparent 1.3px) 0 0/19px 19px,#fffdf8}
+#brushes{justify-content:space-between;margin:10px 0 19px;gap:7px}
+#brushes button{box-shadow:0 2px var(--ink);border-width:2px;font-size:16px;padding:0 11px;min-height:38px}
+#brushes #flavors{margin-right:auto;gap:7px}
+#brushes #flavors button{width:34px;height:34px;min-height:0;min-width:0;padding:0;box-shadow:none}
+#flavors button[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:2px}
+#flavors button[aria-pressed=true]:after{content:'✓';font-weight:800;font-size:19px}
+button:disabled{opacity:.48;cursor:default;pointer-events:none}
+#poster{display:block;width:min(100%,49svh);height:auto;border:2px solid var(--ink);margin:15px auto 16px;border-radius:20px}
+#cardButtons>*{flex:1;min-height:44px;padding:0 4px;font-size:17px}
+#cardButtons #link{background:var(--rose)}
+#tweet{display:grid;place-items:center;font-weight:800;background:var(--ink);color:white;text-decoration:none;border-radius:44px;border:3px solid var(--ink);box-shadow:0 4px var(--ink)}
+#note{margin:18px 0 0;font-size:14px}
+#inviteURL{width:100%;font:inherit;margin-top:13px}
+@media(max-width:1350px){
+ .logoBox{gap:14px}
+ #feature button{gap:4px;font-size:16px;padding:0 10px}
+ #feature svg{width:21px}
+}
+@media(min-width:871px) and (max-width:1210px) and (min-height:641px){
+ #modes button{flex-direction:column;min-height:62px;border-radius:17px;min-width:63px;padding:4px 6px;gap:3px;font-size:15px}
+ #feature button{font-size:15px;border-radius:17px;flex-direction:column;min-height:62px;min-width:61px;gap:2px}
+ .brand{font-size:30px}
+}
+@media(max-width:870px) and (min-height:641px), (max-width:760px) and (orientation:portrait){
+ .logoBox{gap:13px}
+ #feature button{min-height:40px;gap:4px;border-width:2px;padding:0 10px;font-size:15px;box-shadow:0 3px var(--ink)}
+ #feature svg{width:20px}
+ #duelBar{gap:7px}
+ #duelBar button{min-height:46px;font-size:16px;padding:4px 10px;gap:4px;border-width:2.5px}
+ #duelBar button svg{width:19px;height:19px}
+ body[data-mode=draw] #call{font-size:min(9.7vw,5.6svh)}
+ body[data-mode=draw] #call:lang(zh){font-size:min(8.3vw,5.2svh)}
+ body[data-mode=draw] output{font-size:18px}
+ body[data-mode=draw] #below{min-height:76px}
+}
+@media(max-width:430px) and (orientation:portrait){
+ .logoBox{gap:9px}.brand{font-size:29px}
+ #feature button{padding-inline:8px}
+ #duelBar button:lang(en){font-size:15px;padding:4px 9px}
+ #duelBar button:lang(en) svg{width:17px}
+ #editor,#card{padding:21px 14px}
+ #brushes #flavors button{width:29px;height:29px}
+ #brushes button{padding:0 10px}
+ #cardButtons>*{min-height:42px;font-size:16px}
+}
+@media(max-width:390px) and (orientation:portrait){
+ header{padding-inline:3vw;column-gap:5px}
+ .logoBox{gap:6px}
+ .brand{font-size:26px}
+ #feature button{font-size:14px;min-height:36px;padding:0 7px}
+ #feature svg{width:18px}
+ nav{gap:5px}
+ #lang{padding-inline:9px}
+ #duelBar{gap:5px}
+ #duelBar button{font-size:15px;padding:4px 8px}
+ #editor h2,#card h2{font-size:25px}
+ #brushes button{padding-inline:7px}
+ #cardButtons{gap:5px}
+ #cardButtons>*{font-size:15px}
+}
+@media(max-width:360px) and (orientation:portrait){
+ .brand{font-size:24px}.brand img{width:1.05em}
+ #feature button{padding-inline:7px}
+ #feature svg,#duelBar #swap svg,#duelBar #invite svg{display:none}
+ #brushes #flavors button{width:24px;height:24px}
+ #brushes button{padding-inline:6px;font-size:15px}
+ #penTip,#note{font-size:14px}
+ #duelBar button{min-height:39px}
+ body[data-mode=draw] output{font-size:16px}
+}
+@media(max-height:640px) and (orientation:landscape){
+ .logoBox{flex-direction:column;gap:9px}
+ #feature{position:absolute;top:38px;left:8px}
+ #feature button,#modes button{min-height:clamp(30px,10svh,46px);min-width:92px;padding:0 5px;border-radius:10px;flex-direction:row;justify-content:flex-start;font-size:14px;gap:4px;box-shadow:0 2px var(--ink);border-width:2px}
+ #feature svg{width:19px;height:19px}
+ #modes{top:calc(43px + clamp(30px,10svh,46px))}
+ #duelBar button{font-size:15px;min-height:34px;gap:5px;padding:1px 10px;border-width:2px;box-shadow:0 3px var(--ink)}
+ #duelBar button svg{width:17px;height:17px}
+ body[data-mode=draw] #below{min-height:0;gap:6px}
+ #card,#editor{width:min(94vw,400px)}
+ #pad{width:min(80%,270px)}
+ #poster{width:min(80%,280px)}
+}
+@media(max-width:620px) and (orientation:landscape){
+ #feature button,#modes button{min-width:69px}
+ #feature svg,#modes svg,#duelBar button svg{display:none}
+ #duelBar button{font-size:14px;padding:2px 8px}
+}
+#nativeShare{margin:0 0 13px;min-height:44px;font-size:18px;background:#ffda69}
+#card:has(#nativeShare:not([hidden])) #poster{width:min(100%,43svh)}

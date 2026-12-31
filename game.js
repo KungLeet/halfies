@@ -27,10 +27,13 @@ function pop(high=false){
   osc.connect(gain);gain.connect(beep.destination);osc.start();osc.stop(now+.15)
  }catch{}
 }
-// The URL is the challenge. Plain links and links from v1 open Classic.
-let kind=Modes.keys.includes(query.get('mode'))?query.get('mode'):'classic'
+// Old score and seed links retain Classic. New visitors land on the cookie challenge.
+const modeKeys=[...Modes.keys,'draw']
+let kind=modeKeys.includes(query.get('mode'))?query.get('mode'):query.has('s')||query.has('beat')?'classic':'draw'
+const doodling=()=>kind==='draw'
 if(target!==null&&target>(Modes.length(kind)===5?100:999999))target=null
 const labels={
+ draw:['Draw','画饼','Draw a cookie and challenge a friend.','自己画饼，和好友比谁切得准。'],
  classic:['Classic','经典','Five snacks, five even splits.','切五份点心，争取每刀都平分。'],
  orders:['Orders','点单','Match each cat’s requested share.','按两只猫各自的要求分点心。'],
  spin:['Spin','转盘','Time your cut as the snack speeds up.','点心越转越快，找准时机松手。'],
@@ -47,13 +50,14 @@ const drawings=[
  '<path d="M15 2h10l-7 11h9L9 30l4-12H5Z" fill="#ffd44d"/>',
  '<path d="M16 28C15 27 2 19 2 11C2 3 12 2 16 9C20 2 30 3 30 11C30 19 17 27 16 28Z" fill="#ff6583"/><path d="M7 12Q7 9 10 9" stroke="#fff"/>'
 ]
-const icon=k=>'<svg aria-hidden="true" width="26" height="26" viewBox="0 0 32 32">'+drawings[Modes.keys.indexOf(k)]+'</svg>'
+drawings.push('<path d="M5 19L21 3Q24 0 28 5Q32 9 29 12L13 27L2 30Z" fill="#ffce4c"/><path d="M5 19L13 27L2 30Z" fill="#fffaef"/><path d="M17 7L25 15M20 4L28 12" stroke="#e65e73"/>')
+const icon=k=>'<svg aria-hidden="true" width="26" height="26" viewBox="0 0 32 32">'+drawings[modeKeys.indexOf(k)]+'</svg>'
 const bestKey=()=>kind==='classic'?'best':'best-'+kind
 const best=()=>Number(get(bestKey()))||0
 const isRush=()=>kind==='rush',endless=()=>kind==='survival',short=()=>Modes.length(kind)===5
 const fmt=v=>short()?v.toFixed(1):String(Math.round(v))
 let dish,obstacles,pose,hearts=3,combo=0,elapsed=0,runTime=0,running=false,previous=0,resultMs=0,transition=0
-const serveDelay=()=>isRush()?460:1100
+const serveDelay=()=>isRush()?460:doodling()?1450:1100
 const pastryShadow=buffer(960)
 function buildMenus(){
  const add=(k,expanded)=>{
@@ -68,10 +72,11 @@ function buildMenus(){
    }
    return el
  }
+ $('#feature').replaceChildren(add('draw',false))
  $('#modes').ariaLabel=t('Game modes','游戏模式')
  $('#modes').replaceChildren(...Modes.keys.map(k=>add(k,false)))
  $('#choose').textContent=t('Choose a mode','选择模式')
- $('#choices').replaceChildren(...Modes.keys.map(k=>add(k,true)))
+ $('#choices').replaceChildren(...['draw',...Modes.keys].map(k=>add(k,true)))
  $('#picker .cross').ariaLabel=t('Close','关闭')
 }
 function cats(gaze=0){
@@ -86,11 +91,16 @@ function cats(gaze=0){
   Art.cat(g,ginger,mood,ginger?gaze:-gaze)
   const tenth=cut?Math.round(1000*cut.ratio):dish.goal*10
   const pct=(ginger?tenth:1000-tenth)/10
+  if(doodling()&&cut){
+   const left=Math.round(cut.ratio*10000)
+   el.querySelector('output').textContent=((ginger?left:10000-left)/100).toFixed(2)+'%'
+   continue
+  }
   el.querySelector('output').textContent=cut?pct.toFixed(1)+'%':kind==='orders'?pct+'%':''
  }
 }
 function rules(){
- $('#how').textContent=textFor(kind)
+ $('#how').textContent=doodling()?t('Cookie duel','你画我切'):textFor(kind)
  const instructions={
  classic:t('Aim for 50/50. Each point of difference between the two shares costs one point. Your five scores are averaged.','目标是平分。两份占比每相差 1 个百分点扣 1 分，取五轮平均分。'),
  orders:t('Match the two requests. The orange side goes to the ginger cat. Each percentage point away from its order costs 3 points.','看猫爪下方的目标，橙色一侧给橘猫，紫色一侧给黑猫。橘猫那份每偏离目标 1 个百分点扣 3 分。'),
@@ -104,6 +114,7 @@ function rules(){
   isRush()?t('Faster cuts help, but a bad split breaks your combo.','速度和精度都重要，低于 90 分会中断连击。'):
   kind==='classic'?t('Holes and missing bites don’t count toward the area.','缺口和中间的洞都不计入面积。'):
   t('Each cut is worth up to 100. Your score is the average of five rounds.','每轮满分 100，最后取五轮平均分。')]
+ if(doodling())hints=duel.instructions()
  $('#steps').innerHTML=hints.map(x=>'<li>'+x+'</li>').join('')
  $('#keys').textContent=t('Keyboard: focus the plate. Left and right move the line, up and down rotate it. Enter cuts. Esc resets your aim.','键盘操作：选中盘子，左右移动刀线，上下旋转，回车切开，Esc 取消。')
  $('#ok').textContent=t('Got it','知道了')
@@ -124,6 +135,9 @@ function ui(){
  $('#help').ariaLabel=t('How to play','玩法')
  $('#sound').ariaLabel=muted?t('Enable sound','打开音效'):t('Mute sound','关闭音效')
  $('#waves').setAttribute('d',muted?'M17 9L23 15M17 15L23 9':'M16 8Q20 12 16 16M19 5Q26 12 19 19')
+ $('#duelBar').hidden=!doodling()
+ if(doodling()){duel.ui();rules();return}
+ board.setAttribute("aria-describedby","hint")
  const total=Modes.total(kind,scores)
  $('#counter').textContent=short()?t('Round '+(stage+1)+' / 5','第 '+(stage+1)+' / 5 轮'):endless()?t('Round '+(stage+1),'第 '+(stage+1)+' 轮'):t(total+' pts',total+' 分')
  $('#dots').hidden=!short()
@@ -173,13 +187,16 @@ const finished=()=>endless()?hearts===0:short()?scores.length===5:runTime>=Modes
 function reset(){
  cancelAnimationFrame(transition);cancelAnimationFrame(frame);frame=0
  ticket++;pin=aim=drag=cut=null;warning='';mode='playing';anim=0;elapsed=0
- dish=Modes.dish(kind,seed,stage)
+ dish=doodling()?{goal:50,speed:0,count:0}:Modes.dish(kind,seed,stage)
  pose=Modes.pose(dish,0)
- const g=ctx(snack);Engine.draw(g,dish.seed,dish.id)
+ const g=ctx(snack),m=ctx(stencil)
+ if(doodling()){duel.paint(g,m)}
+ else{Engine.draw(g,dish.seed,dish.id);Engine.draw(m,dish.seed,dish.id,true)}
  const shaded=ctx(pastryShadow)
  shaded.shadowColor='#91381045';shaded.shadowOffsetY=11;shaded.shadowBlur=7
  shaded.drawImage(snack,-250,-250,500,500)
- const m=ctx(stencil);Engine.draw(m,dish.seed,dish.id,true);mask=m.getImageData(0,0,1000,1000)
+ mask=m.getImageData(0,0,1000,1000)
+ if(doodling())duel.checkTarget(mask)
  obstacles=Modes.bombs(dish,mask)
  const pl=ctx($('#plate'));Art.plate(pl)
  const {star,oval}=Art.tools(pl)
@@ -244,9 +261,10 @@ function draw(){
    c.restore()
   }
  }
+ if(doodling()&&cut)duel.ghost(c)
  if(pin&&!cut){const {oval}=Art.tools(c);oval(pin.x,pin.y,10,10,'#ff819c',Art.ink,4)}
 }
-const paused=()=>document.hidden||$('#rules').open||$('#picker').open||mode==='done'
+const paused=()=>document.hidden||$('#card').open||$('#editor').open||$('#rules').open||$('#picker').open||mode==='done'
 const needsFrame=()=>mode==='cut'||running||(mode==='playing'&&dish.speed)
 function pause(){cancelAnimationFrame(frame);frame=0;previous=0}
 function resume(){
@@ -267,7 +285,7 @@ function loop(now){
  if(mode==='cut'){
   resultMs+=delta
   if(resultMs>=serveDelay()){next();return}
-  if(!isRush())$('#next i').style.transform='scaleX('+resultMs/serveDelay()+')'
+  if(!isRush()&&!doodling())$('#next i').style.transform='scaleX('+resultMs/serveDelay()+')'
  }
  if(mode==='playing'&&dish.speed){
    elapsed+=delta;pose=Modes.pose(dish,elapsed);draw()
@@ -282,13 +300,16 @@ function slice(n){
  pin=drag=aim=null
  if(!n||mode!=='playing'){ui();draw();return}
  if(running&&runTime+performance.now()-previous>=Modes.duration){finish();return}
+ if(doodling())n=Cookies.readLine(Cookies.lineCode(n))
+ if(!n){warning='miss';ui();draw();return}
  const local=Modes.local(n,pose)
  const ratio=Engine.coverage(mask,local)
  if(ratio<=.0001||ratio>=.9999){warning='miss';ui();draw();return}
  const hit=obstacles.some(b=>Modes.distance(b,local)<=b.r)
  const r=Modes.result(kind,dish,ratio,hit,combo)
  cut={...n,ratio,hit,...r};mode='cut'
- scores.push({...r,hit,id:dish.id,seed:dish.seed})
+ if(doodling())duel.scored(n,ratio)
+ else scores.push({...r,hit,id:dish.id,seed:dish.seed})
  combo=r.combo
  if(endless()&&!r.pass)hearts--
  resultMs=0
@@ -349,6 +370,7 @@ board.onkeydown=e=>{
 function next(){
  if(mode!=='cut')return
  const focus=$('#next').matches(':focus-visible')||board.matches(':focus-visible')
+ if(doodling()){reset();return}
  if(finished())return finish()
  stage++;reset();if(focus)board.focus({preventScroll:true})
 }
@@ -397,9 +419,10 @@ function fresh(k,retry){
  if($('#finish').open)$('#finish').close()
  if(!retry){
   kind=k;seed=newSeed();target=null
-  try{history.replaceState(null,'',location.pathname+(k==='classic'?'':'?mode='+k))}catch{}
+  try{history.replaceState(null,'',location.pathname+'?mode='+k)}catch{}
  }
  stage=0;scores=[];hearts=3;combo=0;running=false;runTime=0
+ if(doodling())duel.reset()
  buildMenus();reset()
 }
 function openPicker(){pause();$('#picker').showModal()}
@@ -415,4 +438,9 @@ $('#hint').onclick=$('#help').onclick=()=>{pause();$('#rules').showModal()}
 $('#ok').onclick=$('#rules .cross').onclick=()=>$('#rules').close()
 $('#rules').onclose=resume
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(drag)clearAim();pause()}else resume()})
+const duel=createDuel()
 buildMenus();reset()
+// A second challenge may open in the same tab with only its fragment changed.
+if(typeof window!=='undefined')window.addEventListener('hashchange',()=>{
+ if(doodling()&&(location.hash.startsWith('#p=')||!location.hash))location.reload()
+})
