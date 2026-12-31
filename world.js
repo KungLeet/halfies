@@ -325,12 +325,16 @@
  async function requestLife(run){
   if(adBusy||s!==run||!s.failed||s.daily||s.rescued||!host?.canReward)return
   adBusy=true
-  $('#close').disabled=true
-  panel.replaceChildren(p(L('正在加载广告…','Loading ad…')))
+  // A native modal sits above the SDK's own overlay. Keep only the game inert.
+  const controls=[$('header'),$('#footer'),$('#startTools'),game]
+  for(const element of controls)element.inert=true
+  modal.close()
+  toast(L('正在加载广告…','Loading ad…'),30000)
   let earned=false
   try{earned=await host.showReward()}catch{}
   adBusy=false
-  $('#close').disabled=false
+  for(const element of controls)element.inert=false
+  toast('')
   if(s!==run)return
   if(earned)rescue(run,0)
   else lost(true)
@@ -468,7 +472,7 @@
  }
  for(const b of controls){
   b.onpointerdown=e=>{
-   if(modal.open||e.button>0)return
+   if(adBusy||modal.open||e.button>0)return
    e.preventDefault();prepareAudio()
    b.setPointerCapture(e.pointerId);touches.set(e.pointerId,Number(b.dataset.bit));readKeys()
   }
@@ -476,7 +480,7 @@
   b.oncontextmenu=e=>e.preventDefault()
  }
  addEventListener('keydown',e=>{
-  if(modal.open||e.altKey||e.metaKey||e.ctrlKey)return
+  if(adBusy||modal.open||e.altKey||e.metaKey||e.ctrlKey)return
   if(e.code==='KeyP'||e.code==='Escape'){e.preventDefault();pause();return}
   if(!codes[e.code]||e.code==='Space'&&e.target.closest?.('button,a')&&!e.target.dataset.bit)return
   e.preventDefault()
